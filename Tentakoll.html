@@ -506,6 +506,140 @@ button.word:hover,button.word:focus-visible,button.word[aria-describedby]{backgr
 .teacherSteps span+span{background:#e2f2ef;color:#135447}
 @container(max-width:480px){.teacherSteps span{font-size:.8rem;text-wrap:balance;padding:8px 4px;overflow-wrap:anywhere}}
 .dtGraphic .tryDiamond{font-size:.92rem;margin:0 0 16px;text-align:center;color:var(--soft)}
+/* Kursens läs- och övningsvyer */
+.top{gap:20px}
+#nav{gap:clamp(12px,1.35vw,22px)}
+#nav a{white-space:nowrap;gap:6px;font-size:.90625rem}
+#nav .icon{width:18px;height:18px}
+#nav a[href="#lektioner"] span::first-letter{text-transform:uppercase}
+.top.wrap{max-width:1320px;width:min(calc(100% - var(--side)*2),1240px)}
+@media(min-width:971px) and (max-width:1319px){
+ #nav{gap:16px}#nav .icon{display:none}.top{gap:12px}.brand{font-size:1.45rem}
+}
+@media(min-width:971px) and (max-width:1100px){
+ .top{height:auto;flex-wrap:wrap;row-gap:0}.brand,.tools{height:60px}
+ #nav{order:3;justify-content:space-between;width:100%;height:46px}
+ #nav .icon{display:none}
+}
+@media(min-width:971px){
+ .large .top{height:auto;flex-wrap:wrap;row-gap:0}.large .brand,.large .tools{height:64px}
+ .large #nav{order:3;justify-content:space-between;width:100%;height:48px}
+}
+@media(min-width:761px) and (max-width:970px){
+ #nav{gap:7px}#nav .icon{display:none}#nav a{font-size:min(.875rem,1.77vw)}
+}
+@media(max-width:760px){
+ #nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));height:auto;gap:0}
+ .large #nav a:not(:nth-last-child(-n+2)){font-size:min(.72rem,2.7vw)}
+ #nav a{min-width:0;grid-column:span 2;display:flex;justify-content:center;flex-direction:column;gap:4px;padding:4px 0 7px;font-size:.72rem;line-height:1.25}
+ #nav a:nth-last-child(-n+2){flex-direction:row;gap:6px;border-top:1px solid var(--line);font-size:.88rem;min-height:44px;margin-top:3px;padding:6px 0;grid-column:span 4}
+ #nav a[href="#lararfragor"]{grid-column:span 6}
+ #nav b{position:absolute;top:-3px;right:4px;font-size:.65rem}
+}
+@media(max-width:452px){
+ #nav a{font-size:min(.67rem,2.7vw)}#nav a:nth-last-child(-n+2){font-size:min(.82rem,3.54vw)}#nav a:nth-last-child(-n+2) .icon{display:none}
+}
+@media(max-width:355px){
+ #nav a{white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:.59rem}
+ #nav a:nth-last-child(-n+2){font-size:3.52vw}
+}
+.book-list{max-width:1050px;margin:auto}
+.book-list h1,.study-head{margin:12px 0}
+.book-list>p{font-size:1.07rem}
+.syllabus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin-top:34px}
+.lesson-row{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding:20px 4px;line-height:1.3}
+.lesson-row .spot{width:80px}.lesson-row h2{font-size:1.32rem;margin-top:4px}
+.lesson-row small,.lesson-score{color:var(--toneInk);font-weight:650}
+.lesson-row small span{padding:0 3px}
+.lesson-row>.icon{margin-left:auto;color:var(--soft);transition:transform .15s}
+.lesson-row:hover{color:var(--teal);background:#eff7f3}
+.lesson-row:hover>.icon{transform:translateX(2px);color:var(--teal)}
+.lesson-score{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:.84rem}
+.lecture article,.study-body>*{min-width:0}
+.lecture,.study,.book-list,.lecture .word,.chapter{overflow-wrap:anywhere}
+.lecture .word{text-underline-offset:.2em;color:var(--teal);font-weight:610}
+.lecture .word:hover,.lecture .word:focus-visible{background:var(--mint);color:var(--dark)}
+.lecture .term-hint{display:flex;align-items:baseline;gap:9px;font-size:.92rem;color:var(--soft)}
+.term-hint .icon{align-self:flex-start;margin-top:3px}
+.term-hint u{text-decoration:dotted underline;text-underline-offset:.18em}
+.lecture .block{scroll-margin:12px}
+.lecture-index{margin-top:30px}.lecture .lecture-index .back{display:inline-flex}
+.lecture-index button{display:block;text-align:left;color:var(--text);padding:9px 0;line-height:1.4;font-weight:555}
+.lecture-index button:hover,.lecture .tiny a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.lecture .lesson-pager{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+.forward-link{flex-direction:row-reverse}
+.lesson-end{margin:32px 0 18px;padding:22px;background:var(--mint);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.wordTip:has(.concept-picture){width:min(342px,calc(100vw - 20px));max-width:none;padding:17px}
+.concept-picture{display:flex;justify-content:space-evenly;align-items:center;gap:2px;background:#e2f5ee;color:var(--dark);padding:13px 5px 11px;margin:0 0 12px;border-radius:8px}
+.concept-picture>span{display:flex;flex-direction:column;align-items:center;font-size:.79rem;font-weight:680;gap:8px;line-height:1.22;text-align:center;flex:1;overflow-wrap:anywhere}
+.concept-picture>span:nth-of-type(2){color:#2c5078}.concept-picture>span:nth-of-type(3){color:#813e26}
+.study-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.study-head h1{font-size:2.26rem}.study-head .segments{flex:none}.study-head button{height:40px}
+.study-body{display:grid;grid-template-columns:280px minmax(0,1fr);gap:38px}
+.study-side{position:sticky;top:20px;padding-top:6px}
+.study-index{margin-top:16px;max-height:calc(100dvh - 112px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b3cbc2 transparent;position:relative;padding:4px}
+.study-index a{display:flex;align-items:baseline;gap:12px;padding:11px 8px;line-height:1.38;border-radius:9px;font-size:.91rem;color:var(--text);font-weight:530;scroll-margin-block:4px}
+.study-index a>span:first-child{min-width:22px;text-align:center;color:var(--soft);font-weight:680}
+.study-index a:hover{background:#edf4f1}
+.study-index a[aria-current],.study-index a[aria-current] span:first-child{background:var(--mint);color:var(--dark);font-weight:695}
+.study-status{margin-left:auto;color:var(--teal)}.study-status.miss{color:#9e3f32}
+#studyJump{display:none}
+.sheet{align-self:start;padding:26px 34px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.sheet h2{font-size:1.47rem;line-height:1.36;letter-spacing:0;margin:16px 0 24px;text-wrap:pretty;max-width:64ch}
+.sheet .item-info>.art{width:52px;background-color:var(--tone);border-radius:10px}
+.sheet .item-info{font-size:.95rem;gap:12px}
+.study-pager{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;flex-wrap:wrap}
+.study-write label{display:block;margin-bottom:8px;font-weight:680}
+#draft{width:100%;min-height:150px;line-height:1.55;border-radius:10px;border:1px solid #90aba4;caret-color:var(--teal);scroll-margin-top:12px}
+.study-write button{display:flex;margin-top:14px}
+.comparison{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:28px;padding-top:20px;border-top:1px solid var(--line);scroll-margin:24px}
+.comparison h3,.check-note h3{font-size:1.22rem;margin-bottom:12px}
+.comparison .written{line-height:1.65}
+.comparison .plain,#check-result>.plain{margin-top:12px;font-size:.94rem;min-height:38px}
+.study-model p+p{margin-top:14px}.study-model small{display:block;margin-top:18px}
+.choose-one{margin:-10px 0 16px;color:var(--soft);font-size:.95rem}
+.answer-tag{display:block;margin-top:4px;font-size:.86rem}
+#check-result{scroll-margin:30px}
+#check-result details{margin-top:18px}
+#check-result summary{padding:14px 0}
+.check-note{padding:19px 22px;background:var(--mint);border-radius:12px;margin:20px 0 0;color:var(--dark)}
+.check-note.incorrect{background:#fff0e8;color:#843320}
+.check-note h3{margin-bottom:6px}.check-note p{color:inherit}.check-note p+p{margin-top:10px}
+.study-finish{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:20px;background:#fff4d7;border-radius:12px}
+#compare:focus,#check-result:focus{outline:none}
+@media (min-width:971px) and (max-width:1100px){.large #nav{gap:9px}.large #nav a{font-size:.85rem}}
+@media (max-width:370px){.study-head h1{font-size:1.55rem}}
+@media (min-width:1001px) and (max-width:1150px){.study-body{grid-template-columns:245px minmax(0,1fr);gap:22px}.sheet{padding:22px}}
+@media(prefers-reduced-motion:no-preference){.comparison,.check-note{animation:unfold .22s cubic-bezier(.16,1,.3,1)}@keyframes unfold{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media(max-width:1000px){
+ .study-body{display:block}.study-head{flex-wrap:wrap;margin-bottom:16px}.study-side{position:static}
+ .study-index,.lecture-index{display:none}
+ #studyJump{display:block;max-width:100%;width:100%;margin:12px 0 18px;text-overflow:ellipsis}
+ .study,.book-list{max-width:840px;margin:auto}.syllabus{column-gap:22px}
+ .lesson-row{gap:14px}.lesson-row h2{font-size:1.16rem}.lesson-row .spot{width:62px}
+}
+@media(max-width:760px){
+ .syllabus{display:block;margin-top:24px}
+ .lesson-row{padding:14px 4px 14px 0}.study-head h1{font-size:1.85rem}
+ .comparison{grid-template-columns:1fr;gap:18px}
+ .sheet{padding:18px 16px}.sheet h2{font-size:1.24rem;margin:10px 0 22px}
+ .sheet .item-info,.study-pager .btn,.study-pager .back{font-size:.88rem}
+ .sheet .item-info>.art{width:41px}
+ .study-pager .btn{padding-inline:13px}
+ .study-head .segments{width:100%;gap:3px}
+ .study-head .segments button{flex:1;padding:0 4px;font-size:.88rem;gap:6px}
+ .study-write button{width:100%}.study-body .answers button{align-items:flex-start}
+ .study-side .progress-label{font-size:.85rem}
+ .check-note{padding:16px}
+ .lecture .side-inner .btn{flex:auto}
+}
+@media(max-width:410px){
+ .study-head .segments .icon,.study-pager .icon{display:none}
+ .sheet{padding:16px 13px}.study-head .segments button{font-size:.82rem}
+ .lesson-row h2{font-size:1.08rem}.lesson-row .spot{width:52px}
+ .lecture .lesson-pager .back{font-size:.91rem}
+ .study-pager{gap:7px}.study-pager .btn{padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -3878,6 +4012,2415 @@ Tentakoll</a><nav aria-label="Huvudmeny" id="nav"></nav>
   ]
 }
 </script>
+<script type="application/json" id="study-material">
+{
+  "questions": [
+    {
+      "title": "Vattenfall och ett sent ändrat krav",
+      "answer": [
+        "I vattenfallsmodellen planerar man arbetet i förväg och gör en fas i taget. Först tar man reda på vad systemet ska klara. Sedan bestämmer man hur det ska fungera, bygger det, testar och tar det i bruk. Resultatet från varje fas ligger till grund för nästa.",
+        "Anta att en student från början ska kunna boka ett rum direkt. Sent i projektet kommer kravet att receptionen måste godkänna bokningen. Nu måste systemet kunna visa ”Väntar på godkännande” och skilja det från ”Bokat”.",
+        "Teamet behöver då gå tillbaka till de delar som påverkas. Utvecklarna får ändra skärmbilderna och koden. Testarna behöver uppdatera testfallen efter det nya kravet och köra dem igen. Andra delar kan vara kvar. Ju fler delar som bygger på det gamla kravet, desto mer tid och pengar kan ändringen kosta."
+      ],
+      "sources": [
+        "Lektion 1, s. 20",
+        "Lektion 10, s. 5",
+        "Stöd kursintro 30 november, s. 10"
+      ],
+      "topic": 1,
+      "choices": [
+        "Arbetet går genom faser. Ett ändrat krav kan kräva att berörda delar av design, kod och test görs om.",
+        "Arbetet går genom faser. När en fas är godkänd räcker det att föra in ändringen i nästa fas.",
+        "Teamet fryser det gamla kravet och fortsätter bygga enligt plan. Ändringar får aldrig göras i ett vattenfallsprojekt.",
+        "Varje sent ändrat krav gör att teamet måste kasta allt tidigare arbete och börja om från första fasen."
+      ],
+      "trap": "En godkänd fas kan bygga på ett krav som har ändrats. Följ kravet bakåt och kontrollera vilka delar som påverkas.",
+      "prompt": "Förklara med egna ord hur ett projekt brukar drivas enligt vattenfallsmodellen. Vad händer med redan utfört arbete om ett centralt krav ändras sent?"
+    },
+    {
+      "title": "Två försök att korta kön på gymmet",
+      "answer": [
+        "Första omgången. Jag mäter väntetiden och följer både nya medlemmar och stamgäster från entrén till kortläsaren. När någon stannar frågar jag ”Vad försökte du göra här?” Anta att flera letar efter medlemskortet i appen. Vi provar en skylt vid entrén som påminner dem om att öppna kortet i förväg. Sedan mäter vi väntetiden igen.",
+        "Andra omgången. Om fler öppnar appen i tid men fortfarande har svårt att hitta kortet, testar vi en genväg på startsidan. Vi mäter igen vid samma tid på dagen och jämför med hur länge medlemmarna köade före ändringarna.",
+        "Resultatet styr nästa försök. Vi vet att det är kö. Att kortet är svårt att hitta är först ett antagande. Om medlemmarna redan har kortet framme men läsaren reagerar långsamt, undersöker vi läsaren i stället. Att prova, lära sig och ändra utifrån resultatet kallas att arbeta iterativt."
+      ],
+      "sources": [
+        "Lektion 1, s. 20",
+        "Användaren i centrum, s. 6 och 7",
+        "Stöd lektion 4, s. 2 och 3",
+        "kursintro 30 november, s. 10"
+      ],
+      "topic": 1,
+      "choices": [
+        "Observera kön och prova en ändring. Låt det ni ser i första försöket styra nästa och mät igen.",
+        "Observera kön och prova två åtgärder i förutbestämd ordning. Analysera båda först på slutet.",
+        "Köp fler incheckningsterminaler till alla gym och använd antalet nya terminaler som mått på hur mycket kön har minskat.",
+        "Välj en lösning på första mötet och använd andra omgången till att införa den oavsett vad medlemmarna upplevde."
+      ],
+      "trap": "Två omgångar blir lärorika när erfarenheterna från den första får påverka den andra. En låst ordningsföljd missar själva återkopplingen.",
+      "prompt": "Ett gym vill minska köerna i receptionen. Ingen vet varför medlemmarna fastnar vid incheckningen. Hur skulle två omgångar av iterativt arbete kunna se ut? Vad avgör vad teamet gör i den andra omgången?"
+    },
+    {
+      "title": "Löneberäkning och attest",
+      "answer": [
+        "Jag skulle kombinera två arbetssätt. Löneberäkningen går att planera i förväg eftersom reglerna är kända. Löneavdelningen kan redan nu ta fram testfall med arbetade timmar och förväntad lön. Då går det att kontrollera att systemet räknar rätt, till exempel för helgarbete.",
+        "Attesten skulle jag utveckla stegvis. Att attestera betyder här att en chef godkänner rapporterad tid. Eftersom cheferna är oense får de prova en enkel skiss. Kan de hitta och skicka tillbaka en felaktig tidrapport? Vi ändrar skissen, låter cheferna prova igen och testar sedan att bara godkända timmar går vidare till löneberäkningen."
+      ],
+      "sources": [
+        "Lektion 1, s. 19 och 20",
+        "Stöd lektion 6, s. 1 till 3"
+      ],
+      "topic": 1,
+      "choices": [
+        "Planera kända löneregler och testfall tidigt. Prova olika attestflöden med cheferna tills de fungerar.",
+        "Planera kända löneregler tidigt. Låt cheferna testa det låsta attestflödet först när allt är byggt.",
+        "Lås attestflödet direkt eftersom cheferna är oense. Låt teamet i stället ändra de fastställda lönereglerna efter varje försök.",
+        "Vänta med att planera både beräkning och attest tills alla chefer har enats om samtliga skärmbilder."
+      ],
+      "trap": "Det är rimligt att planera löneberäkningen tidigt. Väntar man med att visa attesten upptäcker man oenigheten först när en ändring är dyr.",
+      "prompt": "En kommun ska byta lönesystem. Reglerna för löneberäkning är kända, men cheferna är oense om hur de ska attestera tid. Vilka delar skulle du planera i förväg och vilka skulle du utveckla stegvis? Motivera."
+    },
+    {
+      "title": "Tvåveckorsperioder och agila principer",
+      "answer": [
+        "Arbetssättet stämmer bara delvis med agila principer. Korta perioder passar bra för agilt arbete. Poängen är att ofta få återkoppling och kunna ändra prioriteringarna. Här får användarna vänta ett halvår, och de låsta detaljerna gör det svårt att påverka resultatet.",
+        "Jag skulle låta användarna prova en fungerande del efter första perioden. Om de till exempel är osäkra på om en ombokning lyckats kan teamet och beställaren prioritera en tydligare bekräftelse i nästa period."
+      ],
+      "sources": [
+        "Lektion 1, s. 20",
+        "Stöd lektion 6, s. 2 och 3"
+      ],
+      "topic": 1,
+      "choices": [
+        "Korta perioder ger en rytm. Det är svårt att arbeta agilt när återkoppling kommer sent och inget får ändras.",
+        "Korta perioder räcker för att arbetet ska vara agilt om teamet visar resultatet vid slutleverans.",
+        "Arbetet är agilt eftersom en detaljerad beställning gör användarnas återkoppling överflödig mellan leveranserna.",
+        "Tvåveckorsperioder är för långa för agilt arbete. Först när teamet levererar varje dag kan det vara agilt."
+      ],
+      "trap": "Kalendern visar hur ofta teamet jobbar i omgångar. För att lära sig av användarna behöver teamet få deras synpunkter i tid och kunna agera på dem.",
+      "prompt": "Ett team arbetar i tvåveckorsperioder. Beställaren har låst alla detaljer och användarna ser resultatet först efter sex månader. Hur väl stämmer arbetssättet med agila principer? Förklara din bedömning."
+    },
+    {
+      "title": "Val av arbetssätt när öppningsdagen är bestämd",
+      "answer": [
+        "Nej. Jag skulle väga in hur tydliga och stabila kraven är. Vattenfall kan passa när vi vet från början vad vi ska bygga. Om incheckningen på ett nytt gym är oklar vill jag i stället prova lösningar i små steg. Då kan vi upptäcka vad som ger köer innan gymmet öppnar.",
+        "Jag planerar bakåt från öppningsdagen och bokar testet med leverantören av kortläsaren i god tid. Det ger utrymme att prova, rätta och testa igen."
+      ],
+      "sources": [
+        "Lektion 1, s. 17 och 20",
+        "Stöd kursintro 30 november, s. 10 och 12"
+      ],
+      "topic": 1,
+      "choices": [
+        "Nej. Om behoven är osäkra kan teamet prova tidigt och prioritera vad som måste finnas på öppningsdagen.",
+        "Ja. Ett fast datum låser även innehållet, så den som planerar måste bestämma alla detaljer från början.",
+        "Ja. En stegvis leverans kräver att öppningsdagen flyttas efter varje omgång.",
+        "Nej. Agilt arbete gör att teamet kan lova samtliga önskemål även när tiden är låst och behoven är oklara."
+      ],
+      "trap": "En tidsgräns låser tiden. Vilka funktioner som måste vara klara är en egen fråga. Osäkra behov kan motivera tidiga försök.",
+      "prompt": "En leverantör säger att projektet måste följa vattenfallsmodellen eftersom öppningsdagen redan är bestämd. Håller du med? Beskriv en omständighet som skulle väga tyngre än datumet när du väljer arbetssätt."
+    },
+    {
+      "title": "DevOps före och efter fredagens uppdatering",
+      "answer": [
+        "DevOps innebär att utveckling och drift delar ansvaret för hur tjänsten fungerar. Utvecklarna vill få ut förbättringar och driftpersonalen vill undvika avbrott. De behöver planera uppdateringen tillsammans.",
+        "Före uppdateringen går båda grupperna igenom vad som kan gå fel. Om det gäller en bokningstjänst kan ett automatiskt test kontrollera att det går att boka en ledig tid. De bestämmer vem som tar emot larm under helgen och provar hur man kan gå tillbaka till förra versionen.",
+        "Efter uppdateringen kontrollerar de att användarna kan slutföra en bokning. Om många bokningar misslyckas får båda grupperna ett larm redan under helgen. De kan undersöka felet, vid behov återgå till förra versionen och informera supporten. Efteråt lägger de till ett test som fångar samma fel nästa gång."
+      ],
+      "sources": [
+        "Lektion 3, s. 2, 4 och 5",
+        "Lektion 10, s. 2 och 4",
+        "Stöd lektion 3, s. 1 till 3"
+      ],
+      "topic": 3,
+      "choices": [
+        "Utveckling och drift planerar tester och återgång ihop, följer larm under helgen och rättar utifrån utfallet.",
+        "Utveckling och drift planerar tester ihop. Vid driftsättning tar drift över allt ansvar till måndagens rapport.",
+        "Utveckling lämnar över till drift tidigare på fredagen och går sedan vidare till nästa version utan att ta del av larmen.",
+        "Drift samlar alla störningar i en månadsrapport. Utvecklarna använder enbart resultat från tester före leverans."
+      ],
+      "trap": "Det gemensamma ansvaret fortsätter efter uppdateringen. Med larm och en överenskommen kontaktväg kan teamet agera medan felet pågår.",
+      "prompt": "Utvecklarna lämnar över en ny version varje fredag. På måndag får de veta vilka fel som stört helgens drift. Hur skulle ett DevOps-arbetssätt kunna förändra samarbetet före och efter en uppdatering?"
+    },
+    {
+      "title": "Agilt och DevOps i samma projekt",
+      "answer": [
+        "Vi kan använda båda. Tänk på kursens exempel där en invånare skickar in en ansökan med en bilaga och får ett besked på skärmen.",
+        "Agilt arbete hjälper oss att välja vad vi ska förbättra. Vi låter invånare prova en första version. Anta att någon tolkar ”Mottagen” som att ansökan är beviljad. I nästa omgång får användarna prova en tydligare text, till exempel ”Din ansökan och din bilaga är registrerade. Du får ett beslut senare.”",
+        "DevOps hjälper oss att införa och följa upp ändringen. Utveckling och drift testar tillsammans att det nya beskedet visas först när systemet har sparat både ansökan och bilagan. När versionen är i drift följer de upp uteblivna besked och får återkoppling från supporten.",
+        "Då kan vi kontrollera både att invånaren förstår beskedet och att beskedet stämmer."
+      ],
+      "sources": [
+        "Lektion 1, s. 19 till 21",
+        "Lektion 3, s. 2 och 5",
+        "Stöd kursintro 30 november, s. 7 och 10",
+        "lektion 3, s. 2"
+      ],
+      "topic": 3,
+      "choices": [
+        "Agilt arbete hjälper oss att förbättra kvittot med invånarnas hjälp. DevOps hjälper oss att testa, släppa och följa upp samma ändring.",
+        "Agilt arbete hjälper oss att förbättra kvittot med invånarnas hjälp. DevOps slutar när ändringen installerats.",
+        "Välj DevOps för kvittot. Automatiska tester kan avgöra exakt hur invånarna tolkar texten och ersätter därför användarnas återkoppling.",
+        "Välj agilt arbete för kvittot. Då kan drift vänta med att planera övervakning tills projektet är avslutat."
+      ],
+      "trap": "Den viktiga detaljen är vad som händer i drift. DevOps omfattar också övervakning, återkoppling och förbättring efter installationen.",
+      "prompt": "Styrgruppen frågar om ni ska välja agilt eller DevOps. Hur skulle du förklara vad respektive arbetssätt bidrar med? Använd ett och samma projektexempel."
+    },
+    {
+      "title": "Bokningen som receptionen inte ser",
+      "answer": [
+        "En möjlig väg för bokningen. Studenten väljer rum och tid i appen. Appen skickar valet via ett API, en kontaktpunkt mellan program, till bokningstjänstens server. Servern kontrollerar att rummet är ledigt och sparar bokningen i en databas. Receptionens system hämtar sedan uppgiften och visar rummet som bokat.",
+        "Jag följer samma bokningsnummer hela vägen. Vilket besked fick studenten? Betyder det att systemet tog emot förfrågan eller att det sparade bokningen? Jag jämför tidsstämplarna i systemens loggar, där händelserna finns antecknade. När skickade appen bokningen, när sparades den och när hämtade receptionens system den?",
+        "Hur ofta uppdateras receptionens vy? Om den hämtar nya uppgifter var tionde minut kan fem minuters väntan vara normal. Om bokningen finns sparad och ska synas direkt, undersöker vi överföringen och receptionens vy. Saknas bokningen redan i databasen börjar vi tidigare i flödet."
+      ],
+      "sources": [
+        "Lektion 2, s. 9 till 12",
+        "Lektion 1, s. 14 och 15",
+        "Stöd lektion 2, s. 3 och 6"
+      ],
+      "topic": 2,
+      "choices": [
+        "Följ samma bokningsnummer från appen via tjänsten till lagring och receptionens vy. Jämför tider, svar och loggar.",
+        "Följ bokningsnumret till appens bekräftelse. Den visar att bokningen finns i mottagarens databas, så felet sitter i vyn.",
+        "Utgå från att rummet är ledigt eftersom receptionen visar det. Be studenten göra om bokningen tills den syns.",
+        "Kontrollera bara om receptionens dator är uppkopplad. Om nätet fungerar måste felet ligga i studentens app."
+      ],
+      "trap": "En bekräftelse kan avse att ett anrop tagits emot. Kontrollera vad den faktiskt betyder och om bokningen sparats och nått receptionen.",
+      "prompt": "En student bokar ett grupprum i en app. Fem minuter senare ser receptionen fortfarande rummet som ledigt. Beskriv hur informationen kan ha färdats mellan systemen. Vad behöver du veta för att avgöra var felet ligger?"
+    },
+    {
+      "title": "Skillnaden mellan ett API och en integration",
+      "answer": [
+        "Ett API är en överenskommen kontaktyta. Det beskriver till exempel hur receptionens system kan fråga vilka rum som är lediga, vilka uppgifter det ska skicka och hur svaret ser ut.",
+        "En integration är den fungerande kopplingen. Receptionens system måste ha rätt behörighet, kunna ställa frågan och tolka svaret så att rätt rum visas som upptaget vid rätt tid.",
+        "Jag vill se resultatet av ett integrationstest. I en testmiljö bokar vi rum 3 till klockan 10 i appen. Vi ser efter att rum 3 visas som bokat klockan 10 även hos receptionen och mäter om beskedet kommer fram i tid. Vi provar också att bryta kontakten. Då bör receptionen se att statusen är okänd, så att ingen råkar dubbelboka rummet."
+      ],
+      "sources": [
+        "Lektion 2, s. 11 och 12",
+        "Lektion 8, s. 3 och 8",
+        "Stöd lektion 8, s. 3 och 4"
+      ],
+      "topic": 2,
+      "choices": [
+        "Ett API anger hur systemen får anropa varandra. Visa att en riktig testbokning når rätt mottagare och att fel hanteras.",
+        "Ett API anger hur systemen får anropa varandra. Ett lyckat provanrop i leverantörens testverktyg bevisar hela integrationen.",
+        "Begär en gemensam databas och vänta med test tills båda systemen använder samma lagring. Annars är en integration omöjlig.",
+        "Be om en bild av bokningsknappen. Om knappen ligger i appen måste flödet till mottagaren redan fungera."
+      ],
+      "trap": "Ett provanrop prövar en kontaktpunkt. Integrationen kräver att hela kedjan fungerar mellan de berörda systemen och att uppgifterna tolkas rätt.",
+      "prompt": "En leverantör säger ”Det finns redan ett API, så integrationen är klar.” Förklara skillnaden mellan ett API och en integration. Vad skulle du vilja se innan du accepterar beskedet?"
+    },
+    {
+      "title": "När ”skickad” betyder två olika saker",
+      "answer": [
+        "Samma ord står för två olika händelser. Om butiken skapar fraktsedeln på måndag och transportören hämtar paketet på tisdag kan kunden få beskedet en dag för tidigt. Själva överföringen kan ändå ha fungerat.",
+        "De som ansvarar för leveranser hos butiken och transportören behöver enas om vad kunden ska få veta. Deras tekniska team kan då skilja på ”Fraktsedel skapad” och ”Paket hämtat” och testa när varje besked visas."
+      ],
+      "sources": [
+        "Lektion 2, s. 12",
+        "Lektion 1, s. 15",
+        "Stöd kursintro 30 november, s. 8 och 9"
+      ],
+      "topic": 2,
+      "choices": [
+        "Samma ord beskriver två händelser. Butiken och transportören behöver enas om innebörden och förankra den hos båda teknikteamen.",
+        "Samma ord beskriver två händelser. Ett gemensamt fältnamn och dataformat gör att båda systemen automatiskt tolkar statusen lika.",
+        "Låt butiken fortsätta visa ”skickad” vid utskrift och transportören vid hämtning. En gemensam tidszon tar bort skillnaden.",
+        "Skicka statusen oftare utan att ändra definitionen. Då får kunden automatiskt veta när paketet verkligen hämtats."
+      ],
+      "trap": "System kan läsa exakt samma text och ändå mena olika saker. Bestäm vilken faktisk händelse som får utlösa kundens besked.",
+      "prompt": "I en webbutik betyder ”skickad” att en fraktsedel har skapats. Hos transportören betyder det att paketet har hämtats. Varför kan kunden få fel besked trots att systemen utbyter data som planerat? Vilka behöver enas om vad statusen ska betyda?"
+    },
+    {
+      "title": "En uppgift i backloggen och ett leveransdatum",
+      "answer": [
+        "En backlog är en prioriterad lista över möjliga arbetsuppgifter. Där kan finnas både önskemål och fel. En plats på listan är inget löfte om leverans på fredag.",
+        "Jag ber en kund visa var det blir svårt. Är det valet av tid eller bekräftelsen som är otydlig? Vi enas om ett acceptanskriterium, ett testbart villkor för godkännande. Efter bytet ska kunden till exempel se vilken tid som gällde förut och vilken som gäller nu. Teamet tar reda på vilka system som berörs och om arbetet beror på någon annan. Sedan kan de uppskatta tiden och se om arbetet ryms före fredag."
+      ],
+      "sources": [
+        "Lektion 3, s. 7",
+        "Lektion 8, s. 4",
+        "Stöd lektion 4, s. 3",
+        "lektion 5, s. 2",
+        "lektion 6, s. 2 och 3"
+      ],
+      "topic": 2,
+      "choices": [
+        "Backloggen visar ett önskemål. Klargör vad som ska fungera, när det är godkänt och vilka beroenden som finns innan ni uppskattar.",
+        "Backloggen visar ett önskemål. När det ligger högst upp innebär det att teamet har lovat leverans till på fredag.",
+        "Backloggen visar vad som redan är färdigbyggt. Be bara beställaren bekräfta vilken dag funktionen ska visas.",
+        "Tolka fredagen som teamets färdiga uppskattning. Antalet dagar fram till dess avgör hur mycket arbete som behövs."
+      ],
+      "trap": "En hög prioritet anger vad teamet helst tar först. Ett leveranslöfte kräver också en bedömning av omfattning och tillgänglig tid.",
+      "prompt": "I teamets backlog står ”Gör det enklare att boka om”. Beställaren räknar med leverans på fredag. Vad säger det egentligen att något ligger i en backlog? Vad behöver vara klarlagt för att teamet ska kunna uppskatta arbetet?"
+    },
+    {
+      "title": "Två leverantörer och en gemensam beställning",
+      "answer": [
+        "Som projektledare samlar jag beställaren, en tekniskt ansvarig från varje leverantör och testledaren. Beställaren visar vad som beställts av var och en. Leverantörerna ritar upp vad den ena skickar och vad den andra tar emot.",
+        "Vi tar med oss en gemensam bild av flödet och en plan. Båda använder samma kravnummer. Vi skriver vem som kompletterar beställningen, vem som ändrar vad och när. Testledaren dokumenterar vilket resultat båda systemen ska visa i ett gemensamt test. Då syns det om någon del saknar ansvarig."
+      ],
+      "sources": [
+        "Lektion 1, s. 16 och 17",
+        "Lektion 2, s. 12",
+        "Stöd lektion 2, s. 6"
+      ],
+      "topic": 2,
+      "choices": [
+        "Samla beställare, verksamhet och båda leverantörernas ansvariga. Dokumentera flöde, ansvar, datum och gemensamt test i samma underlag.",
+        "Samla båda leverantörerna och beställaren. Använd den första leverantörens beställning som bevis för att båda har åtagit sig sin del.",
+        "Låt varje leverantör lämna en egen tidplan utan att stämma av dem. Beställaren kan jämföra hur systemen fungerat först vid lanseringen.",
+        "Bestäm ett gemensamt slutdatum med beställaren. Överlåt sedan åt leverantörerna att upptäcka gränserna för sina uppdrag under sluttestet."
+      ],
+      "trap": "En beställning hos den ena parten skapar inget åtagande hos den andra. Låt båda bekräfta sina delar och vem som testar gränsen mellan systemen.",
+      "prompt": "Två leverantörer behöver ändra samma informationsflöde. Den ena säger att ändringen är beställd. Den andra har aldrig hört talas om den. Vilka roller skulle du samla och vilket gemensamt underlag skulle du vilja att de lämnar mötet med? Motivera."
+    },
+    {
+      "title": "Testet i vecka 5 och åtkomsten i vecka 6",
+      "answer": [
+        "Det gemensamma testet är beroende av åtkomst till testmiljön. Utan den kan vi inte testa systemen tillsammans i vecka 5. Vi markerar testet som ”Inte kört”. Vi har ännu inget resultat som visar om systemen fungerar ihop.",
+        "Under vecka 5 kan vi testa våra egna delar, ordna påhittade testuppgifter och skriva ner vilka resultat vi förväntar oss. Jag ber leverantören bekräfta åtkomsten och kontrollerar att båda teamen faktiskt kan delta i vecka 6.",
+        "Jag meddelar beställaren direkt att vi kan testa tillsammans tidigast vecka 6. Då får vi mindre tid att rätta fel och testa igen. Jag föreslår att vi bokar om nu och kontrollerar om lanseringsdatumet fortfarande håller.",
+        "Om tidsmarginalen räcker kan vi öppna som tänkt. Annars behöver beställaren ta ställning till ett nytt datum eller extra resurser."
+      ],
+      "sources": [
+        "Lektion 7, s. 7 till 9",
+        "Lektion 8, s. 7 och 8",
+        "Stöd lektion 7, s. 5 till 7"
+      ],
+      "topic": 2,
+      "choices": [
+        "Testet mot leverantörens miljö blockeras. Förbered data och deltester, meddela risken nu och be om beslut om åtkomst eller ny tid.",
+        "Behåll testdatumet genom att använda en kopia som svarar som leverantören. Markera hela det gemensamma testet som godkänt.",
+        "Pausa allt arbete fram till vecka 6. Vänta med att meddela beställaren tills teamet vet exakt hur många dagar projektet försenas.",
+        "Behåll datumet och ersätt det gemensamma testet med en genomgång av testfallen. Det bekräftar att systemen kan utbyta data."
+      ],
+      "trap": "En simulerad mottagare kan hjälpa teamet att prova sin del. För att bekräfta samspelet med leverantörens riktiga testmiljö behövs åtkomst.",
+      "prompt": "Ett gemensamt test är bokat till vecka 5. Leverantören kan ge åtkomst till sin testmiljö först vecka 6. Vad påverkas direkt, vad kan fortsätta och vilket besked behöver beställaren få redan nu?"
+    },
+    {
+      "title": "Ett rättat fel som finns kvar hos kunderna",
+      "answer": [
+        "Jag jämför versionen som innehåller rättningen med den version kunden faktiskt använder. Ärendelistan kan visa att en utvecklare har gjort ändringen. Jag följer ärendenumret till ändringen i versionshistoriken. Sedan kontrollerar jag när versionen med rättningen installerades i drift och vilken version kunden använde när felet uppstod.",
+        "Anta att felet rättades i version 2.4. En app kan finnas för nedladdning utan att alla har uppdaterat den. Kör kunden fortfarande 2.3 kan det förklara felet. Då kontrollerar vi hur kunden får uppdateringen och testar igen efter installationen.",
+        "Om kunden redan kör 2.4 ber jag supporten visa exakt hur felet uppstår. Vi gör ett omtest med samma steg och samma förutsättningar. Kanske fungerar ombokning av ett rum nu, medan samma fel ännu uppstår när kunden bokar om två rum samtidigt."
+      ],
+      "sources": [
+        "Lektion 3, s. 3 till 6",
+        "Lektion 10, s. 2",
+        "Stöd lektion 3, s. 1 och 3",
+        "lektion 8, s. 8"
+      ],
+      "topic": 2,
+      "choices": [
+        "Koppla rättningen till en viss version och jämför med kundens installerade version. Om de stämmer, försök återskapa felet där.",
+        "Koppla rättningen till en version. Om den finns på huvudgrenen kan man utgå från att kunderna redan kör den versionen.",
+        "Titta på datumet då ärendet stängdes. Alla kunder som loggat in senare måste ha fått den nya versionen.",
+        "Utgå från att kunden har fått rättningen. Öppna ett nytt ärende om ett annat fel utan att jämföra vilken kod som körs."
+      ],
+      "trap": "Kod kan ha lagts in på huvudgrenen utan att följa med i det paket som kunden faktiskt kör. Kontrollera byggnummer och installation.",
+      "prompt": "Ett fel har rättats enligt projektets ärendelista. Supporten ser ändå felet hos kunderna. Hur kan versionshistoriken och uppgifter om den installerade versionen hjälpa dig att förklara skillnaden?"
+    },
+    {
+      "title": "En logg utan namn",
+      "answer": [
+        "Jag utgår från att loggen innehåller personuppgifter. Det avgörande är om någon med rimliga medel kan koppla uppgifterna till en levande person. Det kan gå även när namnet saknas i själva loggen.",
+        "Jag börjar med bokningsnumret. Anta att receptionen söker på bokning 482 och får fram vem som bokade rummet. Då går det att knyta händelsen i loggen till den personen. Det kallas indirekt identifiering.",
+        "Om receptionen bara ser rum och tid behöver vi kontrollera vilka andra uppgifter som går att kombinera. En IP-adress och en tidpunkt kan bidra till identifieringen. Flera personer kan dock använda samma nätverk, så adressen ensam visar inte säkert vem som gjorde bokningen."
+      ],
+      "sources": [
+        "Lektion 9, s. 12",
+        "Datadeckarna, s. 1",
+        "Grundläggande begrepp inom GDPR"
+      ],
+      "topic": 9,
+      "choices": [
+        "Bokningsnumret kan kopplas till en person med receptionens register. Även indirekt identifiering gör uppgifterna till personuppgifter.",
+        "Receptionen kan slå upp numret, men loggen är anonym så länge namn och nummer ligger i två separata system.",
+        "Loggen innehåller bara tekniska uppgifter. Sådana uppgifter kan enbart vara personuppgifter om de skrivits in för hand.",
+        "En uppgift kan identifiera någon bara om alla som har loggen kan hitta personen utan tillgång till ytterligare information."
+      ],
+      "trap": "Det avgörande är om någon med rimliga medel kan koppla uppgifterna till en person. Receptionen har redan den möjligheten.",
+      "prompt": "En logg innehåller tidpunkt, IP-adress och bokningsnummer. Inga namn syns. Receptionen kan söka på bokningsnumret. Hur bedömer du om loggen innehåller personuppgifter? Förklara vad möjligheten att koppla ihop uppgifter betyder."
+    },
+    {
+      "title": "Intervjuer med koder i stället för namn",
+      "answer": [
+        "Materialet är pseudonymiserat. Gruppen har ersatt namnen med koder. Kollegans lista fungerar som en kodnyckel. Om den visar vem som har koden D7 kan gruppen koppla alla intervjusvar märkta D7 till just den personen.",
+        "För att uppgifterna ska räknas som anonyma ska ingen längre kunna identifiera deltagarna med rimliga medel. Även utan listan kan till exempel en ovanlig yrkesroll i en liten kommun avslöja vem som talar.",
+        "Dataskyddsförordningen (GDPR) gäller fortfarande. Jag skulle förvara nyckeln separat, begränsa åtkomsten och kontrollera om syftet och den rättsliga grunden tillåter den tänkta användningen innan vi delar intervjusvaren."
+      ],
+      "sources": [
+        "Lektion 9, s. 6, 8 och 12",
+        "IMY om anonymisering och pseudonymisering"
+      ],
+      "topic": 9,
+      "choices": [
+        "Det är pseudonymisering. Kodlistan gör det möjligt att hitta deltagarna igen, så gruppen måste fortfarande skydda uppgifterna.",
+        "Materialet är anonymt för projektet eftersom en kollega förvarar kodlistan separat. Gruppen kan därför använda intervjuerna fritt.",
+        "Behåll kodlistan för nästa undersökning och kalla materialet anonymt så snart samtliga deltagare har godkänt intervjuerna.",
+        "Koder gör uppgifterna fria att använda för nya ändamål, förutsatt att ingen publicerar själva kodlistan i rapporten."
+      ],
+      "trap": "Att förvara nyckeln separat minskar risken men kopplingen finns kvar. Bedöm också om någon går att känna igen i själva intervjun.",
+      "prompt": "En projektgrupp ersätter namn med koder i ett intervjuunderlag. En kollega har kvar en lista som kopplar koderna till deltagarna. Gruppen kallar materialet anonymt. Hur bedömer du det och varför spelar det roll för fortsatt användning?"
+    },
+    {
+      "title": "Personnummer vid en öppen föreläsning",
+      "answer": [
+        "Jag skulle avstå från att lägga till fältet. ”Bra att ha” är för vagt för att motivera insamlingen.",
+        "Vad ska vi använda numret till? Ändamålsbegränsning innebär att syftet ska vara tydligt från början. Om vi bara behöver veta hur många stolar som behövs kan det räcka att räkna anmälningarna.",
+        "Vilka uppgifter är nödvändiga? Om vi ska skicka en bekräftelse kan en e-postadress räcka. Det är uppgiftsminimering, även kallat dataminimering.",
+        "Vilket rättsligt stöd har vi? Kommunen behöver en rättslig grund. Personnummer har dessutom ett särskilt skydd i Sverige. Behöver vi verkligen veta exakt vem varje deltagare är för att ordna en öppen föreläsning?",
+        "Hur informerar vi deltagarna och när tar vi bort uppgifterna? Öppenhet betyder att deltagarna ska förstå hur uppgifterna används. Lagringsminimering betyder att vi bara sparar dem så länge det behövs."
+      ],
+      "sources": [
+        "Lektion 9, s. 5, 6, 7, 14 och 16",
+        "GDPR-principer",
+        "IMY om personnummer"
+      ],
+      "topic": 9,
+      "choices": [
+        "Fråga vad numret behövs för, vilken rättslig grund som finns och om en enklare uppgift räcker. Pröva särskilt behovet av personnummer.",
+        "Bestäm ett tydligt ändamål och en rättslig grund för anmälan. Då får personnummer läggas till utan en egen behovsprövning.",
+        "Samla in numren nu och bestäm efter föreläsningen vilka andra kommunala tjänster som skulle kunna ha nytta av dem.",
+        "Lägg till ett frivilligt fält och behåll alla nummer så länge det finns plats på servern. Frivillighet räcker för all behandling."
+      ],
+      "trap": "En grund för att hantera anmälningar motiverar inte varje fält. Pröva vad som verkligen behövs och vilka särskilda villkor som gäller för personnummer.",
+      "prompt": "En kommun vill samla in personnummer vid anmälan till en öppen föreläsning. Motiveringen är att uppgiften kan bli bra att ha. Vilka frågor behöver projektledaren ställa innan fältet läggs till? Förklara vilka dataskyddsprinciper som är relevanta."
+    },
+    {
+      "title": "Kommunens och driftleverantörens ansvar",
+      "answer": [
+        "Kommunen är personuppgiftsansvarig i exemplet. Den bestämmer varför uppgifterna behövs och hur de ska användas. Den ansvarar för att behandlingen är tillåten, ställer krav och följer upp att leverantören uppfyller dem.",
+        "Leverantören är personuppgiftsbiträde. Den behandlar uppgifterna åt kommunen, följer dokumenterade instruktioner och ska skydda uppgifterna. Den får exempelvis inte använda bokningslistan för egen reklam.",
+        "Ett personuppgiftsbiträdesavtal (PUB-avtal) ska bland annat ange vilka uppgifter som hanteras, varför och hur länge. Det ska reglera behörigheter, sekretess, säkerhet och eventuella underleverantörer. Det ska också framgå hur leverantören rapporterar incidenter och när den ska återlämna eller radera uppgifterna."
+      ],
+      "sources": [
+        "Lektion 9, s. 4, 16 och 17",
+        "IMY om biträdesavtal"
+      ],
+      "topic": 9,
+      "choices": [
+        "Kommunen är personuppgiftsansvarig. Leverantören är biträde för driften. Ett biträdesavtal ska bland annat reglera instruktioner och säkerhet.",
+        "Kommunen är personuppgiftsansvarig. Leverantören är biträde, men efter ett undertecknat avtal övertar biträdet kommunens övergripande ansvar.",
+        "Leverantören blir personuppgiftsansvarig för bokningarna eftersom den äger utrustningen. Kommunen blir användarens biträde.",
+        "Kommunen och leverantören blir alltid gemensamt ansvariga när båda kan se uppgifterna. Det räcker med ett avtal om drifttid."
+      ],
+      "trap": "Ett avtal fördelar uppgifter. Kommunen behåller ansvaret för den behandling den bestämmer över och biträdet har även egna skyldigheter.",
+      "prompt": "En kommun bestämmer varför och hur en bokningstjänst behandlar personuppgifter. En leverantör sköter driften enligt kommunens instruktioner. Hur fördelas roller och ansvar? Vad behöver regleras mellan parterna?"
+    },
+    {
+      "title": "Journalistens begäran om en handling",
+      "answer": [
+        "GDPR räcker inte som skäl att neka hela begäran. Jag skulle förklara för kollegan att en allmän handling kan innehålla både offentliga och sekretessbelagda uppgifter.",
+        "Är handlingen allmän? Kommunen kontrollerar om den förvaras hos myndigheten och har kommit in dit eller upprättats där. För allmänna handlingar är utgångspunkten att allmänheten har rätt att ta del av dem.",
+        "Gäller sekretess för någon uppgift? Kommunen prövar varje uppgift enligt offentlighets- och sekretesslagen. Är telefonnumret ett öppet tjänstenummer eller finns det skäl att skydda det? Hälsouppgiften är känslig enligt GDPR. För att avgöra om den också omfattas av sekretess behöver vi veta vilket slags ärende det gäller och bedöma risken för skada enligt den aktuella regeln.",
+        "Kommunen ska skyndsamt lämna ut de offentliga delarna. Om bara hälsouppgiften omfattas av sekretess döljer kommunen den i en kopia och lämnar ut resten."
+      ],
+      "sources": [
+        "Lektion 9, s. 18",
+        "IMY om offentlighet",
+        "Tryckfrihetsförordningen, 2 kap.",
+        "Offentlighets- och sekretesslagen"
+      ],
+      "topic": 9,
+      "choices": [
+        "Pröva om handlingen är allmän. Bedöm sedan vilka uppgifter som omfattas av sekretess enligt lag och lämna ut de offentliga delarna.",
+        "Pröva om handlingen är allmän. Ta sedan automatiskt bort alla personuppgifter med stöd av GDPR innan resten lämnas ut.",
+        "Avslå begäran direkt. Om en handling innehåller en hälsouppgift omfattas varje annan uppgift i dokumentet av samma sekretess.",
+        "Skicka allt utan prövning eftersom en journalist alltid får ta del av uppgifter som kan vara sekretessbelagda."
+      ],
+      "trap": "Att en uppgift är en personuppgift ger ingen automatisk grund att maskera den. Kommunen behöver pröva om en tillämplig sekretessregel skyddar uppgiften.",
+      "prompt": "En journalist begär ut en handling från kommunen. Där finns både en kontaktpersons telefonnummer och en uppgift om en sökandes hälsa. En kollega vill neka hela begäran med hänvisning till GDPR. Hur skulle du bemöta det? Vad behöver kommunen pröva?"
+    },
+    {
+      "title": "Felsökning av en enda bokning",
+      "answer": [
+        "Jag skulle inte ge tillgång till alla kundärenden. Jag frågar vad som gick fel, vilken information teknikern behöver för att undersöka det och hur länge åtkomsten behövs. Vad tillåter avtalet och instruktionerna? Finns uppgifter som omfattas av sekretess?",
+        "Jag börjar i en testmiljö. Vi gör en påhittad bokning med samma förutsättningar och upprepar stegen som ledde till felet. Då kan vi undersöka felet utan att lämna ut andra kunders uppgifter. Det är uppgiftsminimering i praktiken.",
+        "Om felet bara uppstår i drift kan en behörig medarbetare först ta fram de relevanta loggraderna och dölja onödiga uppgifter. Om teknikern ändå behöver se bokningen ber jag om särskilt godkännande. Jag föreslår läsbehörighet för just den bokningen under en kort tid och att vi loggar vem som tittar."
+      ],
+      "sources": [
+        "Lektion 9, s. 4, 16 och 18",
+        "Datadeckarna, s. 3",
+        "Stöd gruppmöte 22 december, s. 4"
+      ],
+      "topic": 9,
+      "choices": [
+        "Klargör felet och uppdraget. Prova påhittade uppgifter först och begränsa eventuell nödvändig åtkomst till rätt ärende, person och tid.",
+        "Klargör felet och kontrollera biträdesavtalet. Ge därefter läsåtkomst till hela kundregistret en timme eftersom inget kan ändras.",
+        "Kopiera alla kundärenden till leverantörens privata dator så att felsökningen kan fortsätta utanför det ordinarie systemet.",
+        "Be den drabbade kunden godkänna att alla andra kunders ärenden skickas till leverantören för samma felsökning."
+      ],
+      "trap": "Läsbehörighet ger fortfarande insyn. En kort tidsgräns förklarar inte varför leverantören behöver se andra kunders ärenden.",
+      "prompt": "En leverantör vill ha tillgång till samtliga kundärenden för att undersöka en enda misslyckad bokning. Vad behöver du ta reda på innan du tar ställning? Beskriv ett sätt att undersöka felet och motivera ditt val utifrån dataskydd."
+    },
+    {
+      "title": "AI som sammanfattar kommunens supportärenden",
+      "answer": [
+        "Jag skulle vänta med att lägga in riktiga ärenden. Att leverantören lagrar uppgifterna inom EU säger var de sparas. Vi behöver också veta hur de används, vem som kommer åt dem och vilka risker det innebär.",
+        "Vad står i ärendena? Fritext och bilagor kan innehålla personuppgifter som namn och hälsouppgifter. Vissa uppgifter kan omfattas av sekretess. Varför behövs sammanfattningen, vilken rättslig grund har vi och kan vi nå målet med färre eller anonyma uppgifter? Kommunen måste också bedöma om uppgifter får lämnas till leverantören.",
+        "Vad gör verktyget med texten? Jag kontrollerar om kommunen har godkänt tjänsten för just dessa uppgifter. Sparas frågor, svar och loggar? När raderas de? Används texten för att träna modellen? Det kan innebära att uppgifterna används för ett annat syfte än kundsupport.",
+        "Vem kan läsa uppgifterna och varifrån? Jag kontrollerar vilka anställda, supporttekniker och underleverantörer som har åtkomst till både frågor och svar. Finns ett biträdesavtal om leverantören behandlar personuppgifter åt kommunen? Om ett supportföretag utanför EU/EES får läsa ärendena kan det räknas som en överföring till tredjeland. Kommunen behöver då pröva om en sådan överföring är tillåten.",
+        "Så går jag vidare. Jag provar med påhittade ärenden och tar upp oklarheter med kommunens dataskyddsombud och informationssäkerhetsansvariga. Innan en sammanfattning används behöver en behörig person jämföra den med originalet.",
+        "En viktig detalj som AI missade i kursövningen",
+        "I kursövningen tog sig fem personer till sista skärmen. Tre klarade det själva och två behövde hjälp. AI-verktyget återgav siffrorna rätt men utelämnade att en person trodde att tillståndet redan var beviljat.",
+        "Den detaljen ändrar vad teamet bör göra. Jag skulle förtydliga att kommunen har tagit emot ansökan och sedan låta nya användare förklara vad beskedet betyder."
+      ],
+      "sources": [
+        "Lektion 9, s. 14, 18, 19 och 20",
+        "Stöd kursintro 30 november, s. 6",
+        "IMY om generativ AI",
+        "IMY om tredjeland",
+        "Övning 3. Skulle du sätta ditt namn på det?",
+        "Lektion 9, s. 19 och 20"
+      ],
+      "topic": 9,
+      "choices": [
+        "Pröva syfte, innehåll och sekretess. Granska avtal, träning, loggar, åtkomst från andra länder och hur en människa kontrollerar resultatet.",
+        "Pröva syfte, innehåll, träning och loggar. Eftersom lagringen sker i EU kan man hoppa över frågan om varifrån supporten har åtkomst.",
+        "Godkänn verktyget om det skriver bra svenska och kostar mindre än den tid som supporten lägger på att sammanfatta ärenden.",
+        "Byt ut avsändarens namn och skicka sedan hela fritexten och alla bilagor. Uppgifterna blir då automatiskt anonyma."
+      ],
+      "trap": "Lagringsplats och åtkomst är skilda saker. Support eller underleverantörer kan få tillgång från ett annat land även när filer ligger kvar i EU.",
+      "prompt": "En kollega vill låta ett AI-verktyg sammanfatta kommunens supportärenden. Leverantören uppger att all lagring sker inom EU. Vilka frågor återstår om uppgifterna, verktyget och åtkomsten? Förklara varför de påverkar beslutet."
+    }
+  ],
+  "lectures": [
+    {
+      "title": "Att leda ett IT-projekt",
+      "date": "30 november",
+      "intro": "En invånare skickar in en bilaga och får ett kvitto. Vad behöver du veta för att kunna lova att ärendet är registrerat?",
+      "sections": [
+        [
+          "Vad är det ni ska åstadkomma?",
+          "Projektets uppdrag kan vara att bygga en tjänst för att skicka in bilagor. En fungerande tjänst på utsatt datum är ett [projektmål]. Färre samtal om borttappade bilagor är ett [effektmål]. Det första kan projektet leverera. Det andra kan verksamheten följa upp först när människor använder tjänsten.",
+          "Ta reda på hur många som ringer per hundra ansökningar i dag. Mät på samma sätt efter införandet. Då märker ni om en minskning bara beror på att färre ansöker."
+        ],
+        [
+          "Välj arbetssätt efter vad ni vet",
+          "I [vattenfallsmodellen] lämnar varje fas ett resultat vidare till nästa. Det passar bättre när kraven är stabila. Om bilagor plötsligt behöver godkännas av en handläggare kan teamet behöva ändra både skiss, kod och test.",
+          "Att arbeta [iterativt] är att förbättra samma del efter återkoppling. Att arbeta [inkrementellt] är att lägga till en användbar del i taget. Ni kan förtydliga ett kvitto i flera försök och sedan lägga till möjligheten att följa ärendet."
+        ],
+        [
+          "Vad bevisar ett kvitto?",
+          "Skilj mellan att webben tagit emot en fil, att ärendesystemet registrerat den och att en handläggare fattat beslut. Visa bara den status som ansvarigt system har bekräftat.",
+          "I övningen förstod fyra av fem personer kvittot. En trodde att allt var färdigbehandlat. Den missuppfattningen kan få någon att missa ett viktigt nästa steg. Ändra texten och be nya personer förklara vad som hänt."
+        ],
+        [
+          "Planera bakåt från testdagen",
+          "Ett gemensamt test är bokat vecka 6. Projektledaren behöver hitta varje [beroende]. Vem ger behörighet? Finns en version att testa, en miljö och påhittade filer? När kan leverantören vara med?",
+          "En skiss kan visa om människor förstår texten. Ett [integrationstest] kan visa om filen faktiskt kommer fram. Följ upp båda frågorna innan ni rekommenderar att tjänsten öppnas."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Projektets effekt",
+          "prompt": "Vad visar att bilagetjänsten har nått ett effektmål? Hur skulle du följa upp det?",
+          "answer": [
+            "Andelen ansökningar som leder till supportsamtal sjunker efter införandet.",
+            "Leverans i tid hör till projektmålet. Jämför andelen ansökningar som leder till samtal före och efter införandet under jämförbara perioder."
+          ],
+          "choices": [
+            "Andelen ansökningar som leder till supportsamtal sjunker efter införandet.",
+            "Den avtalade tjänsten levereras och godkänns i tid.",
+            "Testteamet har godkänt alla planerade testfall.",
+            "Projektet har hållit sin budget."
+          ],
+          "trap": "Leverans i tid hör till projektmålet. Jämför andelen ansökningar som leder till samtal före och efter införandet under jämförbara perioder."
+        },
+        {
+          "title": "Tydligare kvitto",
+          "prompt": "Fyra av fem förstår ett kvitto. En tror att ärendet är avgjort. Hur arbetar ni iterativt med just det problemet?",
+          "answer": [
+            "Ändra beskedet och låt nya personer förklara vad de tror har hänt.",
+            "Att lägga till en ny funktion utökar tjänsten. En iteration av kvittot kräver att ni använder det ni lärde er för att förbättra och pröva samma del igen."
+          ],
+          "choices": [
+            "Ändra beskedet och låt nya personer förklara vad de tror har hänt.",
+            "Behåll beskedet och lägg till en ny funktion för att följa ärendet.",
+            "Mät svarstiden i stället för att fråga hur beskedet uppfattas.",
+            "Markera alla fem som säkra på vad kvittot betyder."
+          ],
+          "trap": "Att lägga till en ny funktion utökar tjänsten. En iteration av kvittot kräver att ni använder det ni lärde er för att förbättra och pröva samma del igen."
+        },
+        {
+          "title": "Inför vecka 6",
+          "prompt": "Vad behöver du få bekräftat inför ett integrationstest vecka 6?",
+          "answer": [
+            "Version, åtkomst, miljö, testdata och medverkan från berörda parter.",
+            "En skiss hjälper er testa förståelse men kan inte överföra en fil till mottagande system. Sätt ett datum och en ansvarig för varje förutsättning."
+          ],
+          "choices": [
+            "Version, åtkomst, miljö, testdata och medverkan från berörda parter.",
+            "Godkänd klickbar skiss och bokad mötestid med berörda parter.",
+            "Att alla invånare har fått riktiga inloggningsuppgifter.",
+            "Ett godkänt effektmål och en färdig slutrapport."
+          ],
+          "trap": "En skiss hjälper er testa förståelse men kan inte överföra en fil till mottagande system. Sätt ett datum och en ansvarig för varje förutsättning."
+        }
+      ]
+    },
+    {
+      "title": "Så pratar systemen med varandra",
+      "date": "2 december",
+      "intro": "Du trycker på Skicka och ser en grön bock. Följ filens väg för att förstå vad bocken faktiskt kan betyda.",
+      "sections": [
+        [
+          "Följ ett klick hela vägen",
+          "Delen av tjänsten som du använder kallas [frontend]. När du skickar en bilaga går en förfrågan till en tjänst på en server. I [backend] kontrolleras exempelvis behörighet och tillåten filstorlek. Uppgifter om filen kan sparas i en [databas].",
+          "Följ också svaret tillbaka. Ett svar om att en begäran tagits emot kan komma innan filen är registrerad i ärendet. Fråga vilket system som har säkra uppgifter om slutresultatet."
+        ],
+        [
+          "API och integration",
+          "Ett [API] beskriver hur ett system får be ett annat om något och vilka svar det kan få. En [integration] får uppgifterna att gå hela vägen mellan systemen. Kontrollera vad som händer både när allt går bra och när svaret uteblir.",
+          "Systemen kan använda [JSON] för att skicka namngivna värden. Även om båda kan läsa fältet ”status” måste teamen enas om vad ”mottagen” betyder. Låt verksamheten beskriva händelsen med egna ord."
+        ],
+        [
+          "Var händer vad?",
+          "Utvecklarna bygger i en utvecklingsmiljö. I en [testmiljö] kan teamet prova fel utan att ändra riktiga ärenden. En sista miljö som liknar den skarpa kallas ofta staging. I produktion använder invånarna tjänsten på riktigt.",
+          "Skriv upp vilken version och vilka anslutningar ni provar. Om en kopia av mottagaren alltid svarar ja vet ni fortfarande inte hur den riktiga mottagaren hanterar en felaktig fil."
+        ],
+        [
+          "Gör överlämningarna synliga",
+          "Rita en rad per part i en flödesbild. Lägg ett steg på rätt rad och dra en pil när ansvaret går vidare. Från invånaren går filen via webben till ärendesystemet. Varje pil är en plats där något kan gå fel.",
+          "Ge exempelvis kravet ”Visa registrerad först efter bekräftelse från ärendesystemet” beteckningen KR-01. Knyt ett test till samma nummer. Skriv i gruppens överenskommelse vem som följer upp testet och vem som kan ta över vid frånvaro."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Kontroll av filstorlek",
+          "prompt": "Vilken del ska kontrollera filstorleken också när någon går förbi formulärets kontroller?",
+          "answer": [
+            "Backend ska pröva regeln när förfrågan når tjänsten.",
+            "En kontroll i gränssnittet ger snabb hjälp men går att gå förbi. Tjänsten behöver göra en egen kontroll innan den godtar filen."
+          ],
+          "choices": [
+            "Backend ska pröva regeln när förfrågan når tjänsten.",
+            "Frontend ska ensam avgöra om filen får sparas.",
+            "Filens namn ska ange om storleken är tillåten.",
+            "En text bredvid väljaren räcker för att stoppa för stora filer."
+          ],
+          "trap": "En kontroll i gränssnittet ger snabb hjälp men går att gå förbi. Tjänsten behöver göra en egen kontroll innan den godtar filen."
+        },
+        {
+          "title": "Betydelsen av status",
+          "prompt": "Två system kan läsa samma JSON men visar olika status. Vad behöver ni kontrollera härnäst?",
+          "answer": [
+            "Vilken händelse varje värde betyder hos båda parter.",
+            "Samma namn och format räcker för att läsa värdet. Låt verksamheten definiera betydelsen och följ ett känt fall från avsändare till mottagare."
+          ],
+          "choices": [
+            "Vilken händelse varje värde betyder hos båda parter.",
+            "Om de kan ge fältet samma namn och sedan godkänna innebörden utan test.",
+            "Om båda systemen använder samma programmeringsspråk.",
+            "Om en högre överföringshastighet får värdena att betyda samma sak."
+          ],
+          "trap": "Samma namn och format räcker för att läsa värdet. Låt verksamheten definiera betydelsen och följ ett känt fall från avsändare till mottagare."
+        },
+        {
+          "title": "När svaret uteblir",
+          "prompt": "”Registrerad” får visas först efter bekräftelse från ärendesystemet. Hur prövar ni KR-01 när svaret uteblir?",
+          "answer": [
+            "Stoppa svaret i testmiljön och kontrollera att webben avstår från att lova registrering.",
+            "Ett lyckat svar provar bara normalfallet. Vid uteblivet svar är utfallet okänt. Kontrollera även mottagarsidan innan ni rekommenderar ett nytt försök."
+          ],
+          "choices": [
+            "Stoppa svaret i testmiljön och kontrollera att webben avstår från att lova registrering.",
+            "Låt en kopia alltid svara ja och kontrollera att texten ”Registrerad” visas.",
+            "Radera ett riktigt ärende och invänta klagomål.",
+            "Visa alltid registrerad efter tio sekunder och mät svarstiden."
+          ],
+          "trap": "Ett lyckat svar provar bara normalfallet. Vid uteblivet svar är utfallet okänt. Kontrollera även mottagarsidan innan ni rekommenderar ett nytt försök."
+        }
+      ]
+    },
+    {
+      "title": "DevOps, versioner och leveranser",
+      "date": "3 december",
+      "intro": "En uppdatering går ut på fredagen. Hur kan teamet upptäcka helgens fel innan måndagens första supportmöte?",
+      "sections": [
+        [
+          "Dela ansvaret för det som släpps",
+          "Utvecklare vill kunna förbättra tjänsten ofta. Driftpersonal behöver hålla den stabil. Med [DevOps] planerar de tillsammans hur en ändring ska testas, följas upp och vid behov tas tillbaka.",
+          "Bestäm före fredagen vilka larm som betyder att bokningar misslyckas och vem som reagerar. Använd supportens exempel när ni väljer nästa förbättring. Då kommer erfarenheter från drift tillbaka till planeringen."
+        ],
+        [
+          "Vilken rättning kör kunden?",
+          "Med [versionshantering] kan du följa vad som ändrades, av vem och när. I Git kan en utvecklare göra en [commit] lokalt, dela den med teamet och be om granskning innan ändringen förs in i den gemensamma koden.",
+          "Knyt ärendet till ändringen och kontrollera vilken byggd version den ingår i. Jämför med versionen som körs hos kunden. En stängd punkt i teamets [backlogg] räcker inte för att visa att kunden fått rättningen."
+        ],
+        [
+          "Från kod till användare",
+          "Vid [CI] byggs och testas ändringar automatiskt när utvecklarna delar kod. Med [Continuous Delivery] hålls en testad version redo för leverans. Beslutet att gå vidare kan fortfarande fattas av en människa.",
+          "[Driftsättning] innebär att installera versionen i miljön. Vid en [release] görs funktionen tillgänglig. Du kan installera på fredag och låta bara en liten grupp prova den nya funktionen på måndag."
+        ],
+        [
+          "Följ upp hela upplevelsen",
+          "Knappens form och text hör till gränssnittet, [UI]. Användarens upplevelse, [UX], påverkas också av väntetid, bekräftelse och den hjälp personen får när något går fel.",
+          "Om tekniken visar grönt men supporten får fler samtal om osäkra bokningar behöver teamet undersöka vad människor förstod. Följ en bokning från första klicket till receptionens besked."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Rätt version",
+          "prompt": "Koden är ändrad lokalt. Hur tar du reda på om en användare har fått ändringen?",
+          "answer": [
+            "Följ ändringen via gemensam historik och byggd version till installerad version.",
+            "En lokal commit är en sparad punkt i utvecklarens egen historik. Den behöver delas, ingå i en leverans och installeras för att nå kunden."
+          ],
+          "choices": [
+            "Följ ändringen via gemensam historik och byggd version till installerad version.",
+            "Hitta en lokal commit med rätt ärendenummer och utgå från att den är installerad.",
+            "Jämför enbart dagens datum med sista testdagen.",
+            "Utgå från att alla användare fick ändringen när ärendet stängdes."
+          ],
+          "trap": "En lokal commit är en sparad punkt i utvecklarens egen historik. Den behöver delas, ingå i en leverans och installeras för att nå kunden."
+        },
+        {
+          "title": "Redo för leverans",
+          "prompt": "Bygge och automatiska tester är klara. En testad version väntar på beslut om driftsättning. Vad illustrerar det?",
+          "answer": [
+            "Continuous Delivery kan hålla en version redo medan ett beslut återstår.",
+            "Att vara redo för leverans är skilt från att automatiskt sätta varje godkänd ändring i produktion. Det senare kallas Continuous Deployment."
+          ],
+          "choices": [
+            "Continuous Delivery kan hålla en version redo medan ett beslut återstår.",
+            "Continuous Delivery innebär att alla godkända versioner redan körs i produktion.",
+            "Ingen automatisering har använts i arbetet.",
+            "En release till samtliga användare är redan genomförd."
+          ],
+          "trap": "Att vara redo för leverans är skilt från att automatiskt sätta varje godkänd ändring i produktion. Det senare kallas Continuous Deployment."
+        },
+        {
+          "title": "Osäkra bokningar",
+          "prompt": "Knappen fungerar men många ringer för att kontrollera bokningen. Hur undersöker ni upplevelsen?",
+          "answer": [
+            "Följ bokningsresan och fråga vad personen tror när kvittot visas.",
+            "Knappen tillhör UI. UX omfattar även osäkerhet efter klicket och kontakten med receptionen. Använd supportens exempel när ni provar en ändring."
+          ],
+          "choices": [
+            "Följ bokningsresan och fråga vad personen tror när kvittot visas.",
+            "Kontrollera bara knappens utseende och dra slutsatsen att hela upplevelsen fungerar.",
+            "Sluta ta emot frågor om bokningar.",
+            "Utgå från att fler samtal betyder färre problem."
+          ],
+          "trap": "Knappen tillhör UI. UX omfattar även osäkerhet efter klicket och kontakten med receptionen. Använd supportens exempel när ni provar en ändring."
+        }
+      ]
+    },
+    {
+      "title": "Förstå användaren",
+      "date": "7 december",
+      "intro": "En kund har hittat returetiketten till sin jacka men vet ändå inte vad hon ska göra. Var i returen fastnar hon?",
+      "sections": [
+        [
+          "Börja med vad som faktiskt hände",
+          "I [Design Thinking] undersöker teamet ett behov, formulerar problemet, tar fram idéer, bygger enkla modeller och testar dem. Första steget, [Empathize], handlar om att förstå personen i hennes situation.",
+          "Be kunden berätta om senaste gången hon gjorde en retur. Fråga ”Vad gjorde du sedan?” och vänta på svaret. ”Visst var knappen svår att hitta?” lägger redan en förklaring i kundens mun."
+        ],
+        [
+          "Håll isär fakta och antaganden",
+          "I en intervju får du höra kundens berättelse. Vid en [observation] ser du vad personen gör. Att kunden öppnar etiketten tre gånger är något du ser. Att hon är stressad är ett antagande tills du frågat.",
+          "I en [empatikarta] samlar ni vad personen säger, gör, tänker och känner. Markera vilka tankar och känslor som är era tolkningar. Jämför gärna en van kund med någon som returnerar för första gången."
+        ],
+        [
+          "Följ jackan genom flera kanaler",
+          "Gör en [användarresa] med fyra till sex steg. Kunden hittar ordern, anmäler returen, hämtar etiketten, söker ett ombud och lämnar in paketet. Skriv vid varje steg vilken kanal kunden använder och vad som känns osäkert.",
+          "Kunden säger ”Jag visste inte om butiken tog emot returen”. Fråga vad hon försökte ta reda på. Använd metoden [Fem varför] för att förstå orsaken och sluta när du har ett underlag att gå vidare med."
+        ],
+        [
+          "När är det dags att välja?",
+          "I [Double Diamond] växlar teamet mellan att bredda och att avgränsa. I Discover samlar ni flera perspektiv. I Define väljer ni vilket problem som är viktigast. I Develop provar ni flera lösningar. I Deliver väljer, testar och förfinar ni en lösning.",
+          "Jackans etikett gick att hitta. Svårigheten gällde var paketet kunde lämnas. Det förändrar vilken fråga teamet ska arbeta vidare med. Ett senare test kan göra att ni behöver gå tillbaka igen."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Observera kunden",
+          "prompt": "Kunden öppnar returetiketten tre gånger. Vad kan du skriva som en ren observation?",
+          "answer": [
+            "Kunden öppnade samma etikett tre gånger.",
+            "Antalet öppningar går att se. Stress är en möjlig tolkning. Fråga vad kunden letade efter innan du drar slutsatsen."
+          ],
+          "choices": [
+            "Kunden öppnade samma etikett tre gånger.",
+            "Kunden öppnade etiketten tre gånger för att hon var stressad.",
+            "Alla kunder tycker att returer är enkla.",
+            "Butiken måste byta fraktbolag."
+          ],
+          "trap": "Antalet öppningar går att se. Stress är en möjlig tolkning. Fråga vad kunden letade efter innan du drar slutsatsen."
+        },
+        {
+          "title": "Öppna följdfrågor",
+          "prompt": "Vad frågar du för att lära dig mer utan att styra kunden?",
+          "answer": [
+            "Vad gjorde du när du hade hämtat etiketten?",
+            "Frågan om svårigheten föreslår både problem och plats. En öppen följdfråga låter kunden visa var i resan ett hinder faktiskt uppstod."
+          ],
+          "choices": [
+            "Vad gjorde du när du hade hämtat etiketten?",
+            "Var det svårt att hitta ombudet efter att du hämtat etiketten?",
+            "Vill du beställa en annan jacka?",
+            "Kan du lova att använda vår nya karta?"
+          ],
+          "trap": "Frågan om svårigheten föreslår både problem och plats. En öppen följdfråga låter kunden visa var i resan ett hinder faktiskt uppstod."
+        },
+        {
+          "title": "Första diamanten",
+          "prompt": "Vilket val avslutar den första diamanten i Double Diamond?",
+          "answer": [
+            "Välj vilket belagt användarproblem ni ska lösa.",
+            "I första diamanten utforskar och avgränsar ni problemet. Lösningsförslag och urval av lösning hör till nästa diamant."
+          ],
+          "choices": [
+            "Välj vilket belagt användarproblem ni ska lösa.",
+            "Välj vilken färdig lösning som ska levereras till alla.",
+            "Bestäm pris för nästa års supportavtal.",
+            "Bestäm i förväg exakt vad kunden ska svara."
+          ],
+          "trap": "I första diamanten utforskar och avgränsar ni problemet. Lösningsförslag och urval av lösning hör till nästa diamant."
+        }
+      ]
+    },
+    {
+      "title": "Från problem till idé",
+      "date": "9 december",
+      "intro": "”Returhanteringen behöver bli bättre” säger nästan ingenting om vad kunden behöver hjälp med. Gör problemet så tydligt att gruppen kan tänka ut flera lösningar.",
+      "sections": [
+        [
+          "Avgränsa det ni har sett",
+          "I [Define] letar ni efter mönster i observationer och intervjuer. Två kunder hittar etiketten men ringer ändå för att fråga var de får lämna paketet. Då är platsen för inlämning värd att undersöka.",
+          "En [problemformulering] beskriver vem som fastnar, vad personen försöker göra och varför hindret spelar roll. Skriver ni ”bygg en karta” har ni redan valt en lösning."
+        ],
+        [
+          "Utgå från personens perspektiv",
+          "En [POV] kan lyda ”En kund som returnerar för första gången behöver veta vilket ombud som tar emot paketet, så att hon slipper gå till fel butik”.",
+          "Gör om behovet till en öppen [Hur kan vi-fråga]. Hur kan vi hjälpa kunden att välja ett giltigt ombud redan hemma? Nu ryms exempelvis ett besked i mejlet, en sökfunktion och en karta."
+        ],
+        [
+          "Låt fler idéer komma fram",
+          "Under [Ideate] vill gruppen först få fram olika förslag. Låt alla skissa själva någon minut innan ni delar. En [facilitator] håller tiden och ser till att även den som inte brukar ta ordet får bidra.",
+          "Prova ”Ja, och …”. En person föreslår en lista över ombud. Nästa bygger vidare med öppettider. Spara diskussionen om pris och teknik tills gruppen har fler alternativ att jämföra."
+        ],
+        [
+          "Välj vad som ska prövas först",
+          "Väg kundnytta mot arbetsinsats och osäkerhet. Med [MoSCoW] skiljer ni sådant som måste finnas (Must) från sådant som bör finnas (Should), kan få plats (Could) och väljs bort den här gången (Won’t).",
+          "Att kunna hitta ett giltigt ombud kan vara ett måste. Ett foto på entrén kan vänta. Skriv varför ni prioriterade så och bestäm vad ett användartest behöver visa för att ni ska gå vidare."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Kundens behov",
+          "prompt": "Vilken problemformulering för jackreturen håller flera lösningar öppna?",
+          "answer": [
+            "Förstagångskunden behöver veta vilket ombud som tar emot paketet för att slippa en onödig resa.",
+            "En karta är redan ett lösningsförslag. När behovet är tydligt kan ni även pröva en lista eller ett besked i ett mejl."
+          ],
+          "choices": [
+            "Förstagångskunden behöver veta vilket ombud som tar emot paketet för att slippa en onödig resa.",
+            "Förstagångskunden behöver en interaktiv karta för att slippa en onödig resa.",
+            "Alla kunder behöver en dyrare jacka.",
+            "Returhanteringen behöver bli bättre på något sätt."
+          ],
+          "trap": "En karta är redan ett lösningsförslag. När behovet är tydligt kan ni även pröva en lista eller ett besked i ett mejl."
+        },
+        {
+          "title": "Ge plats för idéer",
+          "prompt": "En person avfärdar varje idé som för dyr innan andra fått tala. Vad kan den som leder övningen göra?",
+          "answer": [
+            "Låt alla skissa enskilt och samla förslagen innan ni värderar kostnaden.",
+            "Att börja enskilt ger fler en röst. Om ni ändå bedömer varje idé direkt riskerar ni att stoppa idéer som andra hade kunnat bygga vidare på."
+          ],
+          "choices": [
+            "Låt alla skissa enskilt och samla förslagen innan ni värderar kostnaden.",
+            "Låt alla skissa enskilt och sålla bort varje förslag direkt när det nämns.",
+            "Avbryt övningen och välj första idén.",
+            "Låt den som pratar mest formulera hela gruppens behov."
+          ],
+          "trap": "Att börja enskilt ger fler en röst. Om ni ändå bedömer varje idé direkt riskerar ni att stoppa idéer som andra hade kunnat bygga vidare på."
+        },
+        {
+          "title": "Valet i MoSCoW",
+          "prompt": "En funktion ligger under Won’t i den här omgångens MoSCoW. Vad betyder det?",
+          "answer": [
+            "Teamet väljer bort den ur den här leveransen.",
+            "Prioriteringen gäller den överenskomna omfattningen och tiden. Förslaget kan omprövas när teamet planerar en senare leverans."
+          ],
+          "choices": [
+            "Teamet väljer bort den ur den här leveransen.",
+            "Teamet har beslutat att funktionen aldrig får tas upp igen.",
+            "Funktionen måste vara klar innan något annat byggs.",
+            "Funktionen är redan godkänd av användarna."
+          ],
+          "trap": "Prioriteringen gäller den överenskomna omfattningen och tiden. Förslaget kan omprövas när teamet planerar en senare leverans."
+        }
+      ]
+    },
+    {
+      "title": "Prototyper, användartest och krav",
+      "date": "10 december",
+      "intro": "En person behöver byta sin tid på tisdag. Hur tar du reda på om personen förstår vad som händer med den gamla tiden?",
+      "sections": [
+        [
+          "Skissa det viktigaste",
+          "Börja gärna med den sämsta tänkbara ombokningen. Göm den gamla tiden och visa ett grönt fält utan text. Vänd sedan på bristerna. Vad måste personen faktiskt få veta?",
+          "Bygg en [prototyp] med tre bilder. Visa den gamla tiden, låt personen välja en ny och visa till sist vilken tid som nu gäller. Papper räcker om det är ordningen och beskedet du vill pröva."
+        ],
+        [
+          "Ge en uppgift utan ledtrådar",
+          "Säg ”Du kan inte komma på tisdag. Visa hur du skulle göra för att komma på torsdag i stället.” Undvik att säga vilken knapp deltagaren ska trycka på. Då får du ett [användartest] som visar vad deltagaren själv hittar.",
+          "En person leder, en provar och en antecknar. Skilj på vad ni såg, vad ni hörde och vad ni tror. Om deltagaren själv frågar om tisdagstiden finns kvar har ni fångat ett konkret problem."
+        ],
+        [
+          "Ändra en sak och prova igen",
+          "I nästa [iteration] kan ni skriva ”Torsdag kl. 14 är bokad. Din tisdagstid är avbokad.” Använd text även om ni också markerar ändringen med färg.",
+          "Be en ny deltagare förklara vilken tid som gäller. Nu kan ni jämföra förståelsen mellan versionerna. För att kontrollera att den gamla tiden faktiskt har frigjorts behöver ni också testa bokningssystemet."
+        ],
+        [
+          "Gör behovet möjligt att testa",
+          "En [user story] anger roll, mål och nytta. ”Som patient vill jag se vilken tid som gäller efter ombokningen så att jag kommer rätt dag.”",
+          "Ett [acceptanskriterium] anger vad som ska kunna kontrolleras. Efter bekräftad ombokning ska kvittot visa ny dag och tid och ange att den gamla tiden är avbokad. Testaren kan svara ja eller nej på varje del."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Neutral instruktion",
+          "prompt": "Vilken instruktion låter deltagaren själv hitta vägen till en ombokning?",
+          "answer": [
+            "Du kan inte komma på tisdag. Visa hur du skulle göra för att komma på torsdag.",
+            "En instruktion som nämner rätt knapp döljer om deltagaren själv hade hittat den. Beskriv situationen och målet och iaktta sedan försöket."
+          ],
+          "choices": [
+            "Du kan inte komma på tisdag. Visa hur du skulle göra för att komma på torsdag.",
+            "Du kan inte komma på tisdag. Klicka på Byt tid och välj torsdag.",
+            "Tycker du att knappen vi byggt är fin?",
+            "Läs vår manual högt medan vi bokar om åt dig."
+          ],
+          "trap": "En instruktion som nämner rätt knapp döljer om deltagaren själv hade hittat den. Beskriv situationen och målet och iaktta sedan försöket."
+        },
+        {
+          "title": "Test på papper",
+          "prompt": "Vad kan en lyckad ombokning på papper visa?",
+          "answer": [
+            "Deltagaren kan förstå vilken tid som gäller i den visade skissen.",
+            "En pappersmodell ger kunskap om begriplighet. För att kontrollera att den gamla tiden frigörs behöver ni även testa det körbara systemet."
+          ],
+          "choices": [
+            "Deltagaren kan förstå vilken tid som gäller i den visade skissen.",
+            "Deltagaren kan förstå tiden och den gamla bokningen är därför borttagen i databasen.",
+            "Alla framtida användare förstår systemet utan hjälp.",
+            "Bokningstjänsten klarar många samtidiga användare."
+          ],
+          "trap": "En pappersmodell ger kunskap om begriplighet. För att kontrollera att den gamla tiden frigörs behöver ni även testa det körbara systemet."
+        },
+        {
+          "title": "Godkänt kvitto",
+          "prompt": "Vilket acceptanskriterium gör det lätt att avgöra om kvittot är godkänt?",
+          "answer": [
+            "Kvittot visar ny dag och tid och anger att den gamla tiden är avbokad.",
+            "”Tillräckligt tydligt” kan betyda olika saker för två testare. Ange exakt vad som ska stå om den gamla bokningen."
+          ],
+          "choices": [
+            "Kvittot visar ny dag och tid och anger att den gamla tiden är avbokad.",
+            "Kvittot visar ny dag och tid och är i övrigt tillräckligt tydligt om den gamla tiden.",
+            "Alla tycker att kvittot känns trevligt.",
+            "Ombokningen följer de bästa tänkbara rutinerna."
+          ],
+          "trap": "”Tillräckligt tydligt” kan betyda olika saker för två testare. Ange exakt vad som ska stå om den gamla bokningen."
+        }
+      ]
+    },
+    {
+      "title": "Planering, resurser och ekonomi",
+      "date": "14 december",
+      "intro": "Testet är bokat och leverantören är vald. Räcker tiden, och vilket alternativ blir billigast när ni räknar tre års drift?",
+      "sections": [
+        [
+          "Bryt ner leveransen",
+          "Med [scope] menas det som ingår i uppdraget. Skriv också vad som får vänta. Bryt ner uppdraget i en [WBS] med exempelvis fem till sju större leveranser. En testad anslutning är en leverans. Att boka ett möte är en aktivitet.",
+          "Ge varje leverans en ansvarig. Följ kravet KR-01 från en viss del i planen till testet som visar om kravet uppfylls. Då går det att upptäcka om något viktigt saknar både tid och ägare."
+        ],
+        [
+          "Räkna bakåt och kontrollera tiden",
+          "Test vecka 5 kan kräva en beskrivning av gränssnittet vecka 2, en fungerande miljö vecka 3 och påhittade testdata vecka 4. Markera varje [beroende] och vem som ska bekräfta att det är klart.",
+          "Granskningen kräver 12 timmar. Experten har 2 timmar i veckan under 2 veckor. Tillgänglig [kapacitet] är 4 timmar, alltså saknas 8. Visa beställaren vad extra hjälp, flyttat datum eller minskat innehåll får för följder."
+        ],
+        [
+          "Jämför på samma villkor",
+          "[TCO] är den totala kostnaden under en vald period. Räkna med inköp, eget arbete och drift i båda alternativen. Här kostar den egna tiden 600 kr per timme.",
+          "A kostar 180 000 kr i inköp, 100 × 600 kr i arbete och 3 × 84 000 kr i drift. Summan blir 492 000 kr. För B blir samma beräkning 290 000 + 60 × 600 + 3 × 36 000 = 434 000 kr. B kostar 58 000 kr mindre över tre år."
+        ],
+        [
+          "Pröva om rekommendationen håller",
+          "I en [känslighetsanalys] ändrar du en förutsättning i taget. Om B:s drift blir 25 procent dyrare stiger årskostnaden till 45 000 kr. På tre år blir summan 461 000 kr. B kostar fortfarande 31 000 kr mindre än A.",
+          "Redovisa även osäkerhet, kvalitet och nytta. Om målet är färre supportsamtal behöver verksamheten en [nollmätning], en ansvarig och ett datum för nästa mätning."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Räcker tiden?",
+          "prompt": "Granskningen kräver 12 timmar. Experten har 2 timmar i veckan under 2 veckor. Hur många timmar saknas?",
+          "answer": [
+            "8 timmar.",
+            "Räkna med båda veckorna. Experten har 2 × 2 = 4 timmar. Behovet är 12 timmar, så 12 minus 4 ger ett underskott på 8 timmar."
+          ],
+          "choices": [
+            "8 timmar.",
+            "10 timmar.",
+            "4 timmar.",
+            "Inga timmar."
+          ],
+          "trap": "Räkna med båda veckorna. Experten har 2 × 2 = 4 timmar. Behovet är 12 timmar, så 12 minus 4 ger ett underskott på 8 timmar."
+        },
+        {
+          "title": "Tre års kostnad",
+          "prompt": "Alternativ B kostar 290 000 kr i inköp, 60 timmar à 600 kr och 36 000 kr per år i drift. Vad blir TCO för tre år?",
+          "answer": [
+            "434 000 kr.",
+            "Inköp och tre års drift ger 398 000 kr. Lägg också till 60 × 600 = 36 000 kr för arbetet. Då blir hela kostnaden 434 000 kr."
+          ],
+          "choices": [
+            "434 000 kr.",
+            "398 000 kr.",
+            "326 000 kr.",
+            "108 000 kr."
+          ],
+          "trap": "Inköp och tre års drift ger 398 000 kr. Lägg också till 60 × 600 = 36 000 kr för arbetet. Då blir hela kostnaden 434 000 kr."
+        },
+        {
+          "title": "Förändrat driftpris",
+          "prompt": "B kostar 434 000 kr för tre år, varav 36 000 kr per år i drift. Vad blir summan om bara driftpriset stiger med 25 procent från första året?",
+          "answer": [
+            "461 000 kr.",
+            "Ökningen är 9 000 kr varje år. Den som bara lägger till 9 000 kr en gång missar två år. Lägg till 27 000 kr för hela perioden."
+          ],
+          "choices": [
+            "461 000 kr.",
+            "443 000 kr.",
+            "542 500 kr.",
+            "434 025 kr."
+          ],
+          "trap": "Ökningen är 9 000 kr varje år. Den som bara lägger till 9 000 kr en gång missar två år. Lägg till 27 000 kr för hela perioden."
+        }
+      ]
+    },
+    {
+      "title": "Test och kvalitetssäkring",
+      "date": "16 december",
+      "intro": "Tjänsten säger att en bilaga har registrerats. Handläggaren hittar ingen fil. Vilka tester och uppgifter behöver ni för att kunna fatta ett beslut?",
+      "sections": [
+        [
+          "Välj rätt nivå på testet",
+          "Ett [komponenttest] kan pröva regeln för filstorlek. Ett [integrationstest] kan kontrollera att en bilaga når ärendesystemet. Ett [systemtest] följer hela tjänstens flöde, från vald fil till visat kvitto.",
+          "Vid ett [acceptanstest] bedömer verksamheten om lösningen uppfyller de överenskomna behoven. Leverantörens egna tester kan vara ett underlag. Beställaren behöver ändå kunna ta ställning till om leveransen går att använda."
+        ],
+        [
+          "Skriv ett test som kan upprepas",
+          "Ett [testfall] anger förutsättningar, testdata, steg och förväntat resultat. Välj ett känt testärende, bifoga en tillåten fil, skicka in och kontrollera både kvitto och mottagande system.",
+          "Notera utfallet separat. ”Kvittot visar registrerad, men filen saknas i ärende K2” är en observation. ”Databasen är trasig” är en gissning om orsaken. Spara version, miljö, tid och underlag så att andra kan upprepa testet."
+        ],
+        [
+          "Följ kravet till resultatet",
+          "[Spårbarhet] gör att ni kan gå från krav till testfall, resultat och felrapport. Lägg med en hänvisning till beviset. Ett test som hindrats av att miljön låg nere är inte kört. Ett genomfört test med fel utfall är underkänt.",
+          "Om det står godkänt men underlaget saknas behöver resultatet styrkas. Efter en rättning gör ni ett [omtest] av felet och ett [regressionstest] av sådant som fungerade tidigare."
+        ],
+        [
+          "Väg risken bakom siffran",
+          "Vid [riskbaserad testning] börjar ni där sannolikheten för fel och konsekvensen motiverar det. Ett kvitto som lovar för mycket kan få en invånare att gå miste om sin ansökan.",
+          "Att 95 procent av testerna gått bra räcker inte för ett beslut. Fråga vad som återstår. En försenad mejlkopia när uppgifterna finns kvar kan innebära en helt annan risk än att en bilaga försvinner."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Hindrat test",
+          "prompt": "Testmiljön går inte att nå och testaren har inte kunnat börja. Vilket utfall ska stå i protokollet?",
+          "answer": [
+            "Ej kört, med miljöproblemet som hinder.",
+            "Utan en körning går det inte att jämföra utfall mot förväntan. Rapportera hindret och planera när testet kan köras."
+          ],
+          "choices": [
+            "Ej kört, med miljöproblemet som hinder.",
+            "Underkänt, eftersom det förväntade resultatet ännu inte har kunnat visas.",
+            "Godkänt, eftersom inga fel i själva funktionen har observerats.",
+            "Godkänt om en annan testare har läst kravet."
+          ],
+          "trap": "Utan en körning går det inte att jämföra utfall mot förväntan. Rapportera hindret och planera när testet kan köras."
+        },
+        {
+          "title": "Efter en rättning",
+          "prompt": "Teamet har rättat ett fel med en saknad bilaga. Hur skiljer du omtest från regressionstest?",
+          "answer": [
+            "Prova först samma bilagefall igen och kontrollera sedan att tidigare fungerande flöden är intakta.",
+            "Det är syftet som skiljer kontrollerna åt. Omtest gäller den kända bristen. Regressionstest söker oönskade följder, till exempel att en annan tillåten filtyp nu stoppas."
+          ],
+          "choices": [
+            "Prova först samma bilagefall igen och kontrollera sedan att tidigare fungerande flöden är intakta.",
+            "Prova samma bilagefall två gånger och kalla alltid den andra körningen regressionstest.",
+            "Nöj dig med att kontrollera utvecklarens namn.",
+            "Ersätt båda kontrollerna med en uppskattning av kostnaden."
+          ],
+          "trap": "Det är syftet som skiljer kontrollerna åt. Omtest gäller den kända bristen. Regressionstest söker oönskade följder, till exempel att en annan tillåten filtyp nu stoppas."
+        },
+        {
+          "title": "Risk före öppning",
+          "prompt": "95 procent av testerna är godkända. En bilaga saknas trots att kvittot lovar att allt är klart. Vad behöver beslutsfattaren veta?",
+          "answer": [
+            "Vilka följder felet kan få för invånaren och vad som krävs för att kunna öppna säkert.",
+            "Andelen godkända test säger inget om konsekvensen av det fel som återstår. En person kan tro att en ansökan är komplett och missa en tidsgräns."
+          ],
+          "choices": [
+            "Vilka följder felet kan få för invånaren och vad som krävs för att kunna öppna säkert.",
+            "Att gränsen på 95 procent är uppnådd och att återstående fel därför räknas som små.",
+            "Endast vilka testfall som redan blivit godkända.",
+            "Enbart ett ovägt medelvärde av alla testtider."
+          ],
+          "trap": "Andelen godkända test säger inget om konsekvensen av det fel som återstår. En person kan tro att en ansökan är komplett och missa en tidsgräns."
+        }
+      ]
+    },
+    {
+      "title": "GDPR, sekretess och AI",
+      "date": "17 december",
+      "intro": "En leverantör vill felsöka en bokning och en kollega vill sammanfatta supportärenden med AI. Vilka uppgifter behöver de egentligen?",
+      "sections": [
+        [
+          "Går det att känna igen någon?",
+          "[GDPR] gäller behandling av personuppgifter. En [personuppgift] kan också identifiera någon indirekt. Receptionen kan till exempel slå upp ett bokningsnummer i sitt register och hitta studenten bakom en loggrad.",
+          "Om namn byts mot koder och det finns en nyckel kvar är det [pseudonymisering]. Uppgifterna behöver fortfarande skyddas. För [anonymisering] måste möjligheten att identifiera personen med rimliga medel vara borta, även när information kombineras."
+        ],
+        [
+          "Bestäm syftet och vem som ansvarar",
+          "Fråga vad uppgifterna ska användas till och vilken [rättslig grund] som finns. Tillämpa [uppgiftsminimering]. Behövs verkligen personnummer för en öppen föreläsning? Pröva om enklare uppgifter räcker och kontrollera de särskilda villkoren för personnummer.",
+          "Om kommunen bestämmer syftet och hur uppgifterna i bokningstjänsten ska behandlas är den [personuppgiftsansvarig]. Den som sköter driften på kommunens instruktioner är [personuppgiftsbiträde] för den behandlingen. Reglera bland annat instruktioner, säkerhet och hantering efter avtalets slut i ett biträdesavtal."
+        ],
+        [
+          "Vem får se vad?",
+          "För en enda bokning kan supporten först prova påhittade uppgifter. Om fler uppgifter krävs, kontrollera uppdraget, begränsa åtkomst och tid, logga användningen och följ upp när behörigheten tas bort.",
+          "Om någon begär ut en handling från kommunen ska kommunen först pröva om den är allmän. Gör därefter en [sekretessprövning] enligt tillämpliga regler. Skydda de delar som omfattas av sekretess och lämna ut det som är offentligt. Kommunen kan alltså inte neka hela begäran enbart genom att hänvisa till GDPR."
+        ],
+        [
+          "Pröva AI-verktyget före användning",
+          "Lagring inom EU säger inget säkert om vem som kan läsa texten. Kontrollera fritext och bilagor, ändamål, sekretess, avtal, eventuell träning, lagringstid och åtkomst från andra länder. Använd en godkänd tjänst för rätt slags information och börja med påhittade ärenden.",
+          "Gör en [mänsklig granskning] mot originalet. I kursövningen nådde fem personer sista skärmen. Två behövde hjälp och en trodde att beslutet redan var fattat. En sammanfattning som utelämnar missförståndet kan få teamet att godkänna ett otydligt besked."
+        ],
+        [
+          "Exempel från gruppmötet den 22 december",
+          "Gruppen planerar hur test, pilot och överlämning ska hänga ihop. Använd ett påhittat ärende och samma testnummer i plan och protokoll. Då kan nästa person följa resultatet utan att ni sprider en riktig kunds uppgifter.",
+          "Bestäm vad som måste vara godkänt för att en liten grupp ska få börja. Utse vem som visar personalen hur fel rapporteras och vem som tar emot resultatet innan tjänsten öppnas för fler."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Testprotokoll och data",
+          "prompt": "Gruppen vill visa ett pilotfel i ett testprotokoll. Hur bevarar ni spårbarhet med så få personuppgifter som möjligt?",
+          "answer": [
+            "Återskapa felet med påhittade uppgifter och länka plan och protokoll med samma test-id.",
+            "En bevarad kodnyckel gör att en person fortfarande kan identifieras. Med ett påhittat fall kan ett testnummer i stället knyta ihop plan, utfall och uppföljning."
+          ],
+          "choices": [
+            "Återskapa felet med påhittade uppgifter och länka plan och protokoll med samma test-id.",
+            "Byt namn mot en kod, spara kodnyckeln och behandla sedan protokollet som helt anonymt.",
+            "Publicera en export av alla kundärenden tillsammans med protokollet.",
+            "Ta bort alla uppgifter om vilket test som kördes."
+          ],
+          "trap": "En bevarad kodnyckel gör att en person fortfarande kan identifieras. Med ett påhittat fall kan ett testnummer i stället knyta ihop plan, utfall och uppföljning."
+        },
+        {
+          "title": "Vem styr syftet?",
+          "prompt": "Driftbolaget hanterar bokningar på kommunens instruktioner. Vem bestämmer ändamålet i exemplet?",
+          "answer": [
+            "Kommunen är ansvarig och bestämmer syftet med behandlingen.",
+            "Biträdet får en uppgift att utföra och har egna skyldigheter. Avtalet flyttar inte över kommunens ansvar för de ändamål som kommunen bestämmer."
+          ],
+          "choices": [
+            "Kommunen är ansvarig och bestämmer syftet med behandlingen.",
+            "Driftbolaget tar över ansvaret för ändamålet när biträdesavtalet är undertecknat.",
+            "Den som först öppnar bokningssidan avgör all fortsatt behandling.",
+            "Ingen behöver ange ett ändamål om lagringen sker i Sverige."
+          ],
+          "trap": "Biträdet får en uppgift att utföra och har egna skyldigheter. Avtalet flyttar inte över kommunens ansvar för de ändamål som kommunen bestämmer."
+        },
+        {
+          "title": "Granska AI-svaret",
+          "prompt": "En godkänd AI-tjänst återger antalet deltagare rätt men missar att en person trodde att beslutet var klart. Vad gör du?",
+          "answer": [
+            "Jämför mot underlaget, komplettera med missförståndet och ompröva slutsatsen om kvittot.",
+            "Rätt antal visar inte vad deltagarna förstod. Missförståndet påverkar om beskedet bör ändras och behöver därför finnas med inför beslutet."
+          ],
+          "choices": [
+            "Jämför mot underlaget, komplettera med missförståndet och ompröva slutsatsen om kvittot.",
+            "Godkänn sammanfattningen efter sifferkontrollen eftersom alla deltagare nådde sista skärmen.",
+            "Lägg ut alla intervjuer öppet för att få fler åsikter.",
+            "Byt ut samtliga svar mot ett medelvärde."
+          ],
+          "trap": "Rätt antal visar inte vad deltagarna förstod. Missförståndet påverkar om beskedet bör ändras och behöver därför finnas med inför beslutet."
+        }
+      ]
+    },
+    {
+      "title": "Lansering och förvaltning",
+      "date": "21 december",
+      "intro": "Tjänsten ska öppna i morgon. En ny funktion önskas och ett tappat svar kan skapa dubbla ärenden. Vad måste avgöras före start?",
+      "sections": [
+        [
+          "Hantera sena ändringar",
+          "När ni låser innehållet inför lansering behöver nya önskemål bedömas separat. I en [ändringsbegäran] skriver du vilken nytta ändringen ger och hur den påverkar tid, kostnad, test och risk.",
+          "Ett ändringsråd, [CAB], kan granska frågan och ge råd inför beslutet. Kontrollera vem som har mandat. En ny statusvy kanske kan vänta i teamets lista. En risk för förlorade ärenden kan behöva åtgärdas före start."
+        ],
+        [
+          "Kontrollera tekniken före öppning",
+          "Med Docker kan teamet paketera programmet och det som behövs för att köra det i en avbild. En körande instans kallas [container]. [Kubernetes] kan hantera flera sådana instanser och med rätt inställningar anpassa antalet efter belastningen.",
+          "Mer kapacitet löser inte felet med dubbla ärenden. Prova vad som händer om servern sparar ansökan, svaret försvinner och personen försöker igen. Kontrollera att systemet känner igen samma försök och att bara ett ärende finns."
+        ],
+        [
+          "Öppna stegvis och bestäm stoppregeln",
+          "Börja med en [pilot] i liten skala. Följ svarstider, fel, saknade bilagor och dubbletter. Ett konkret [stoppkriterium] kan vara ett bekräftat fall där kvittot visar komplett ansökan trots att bilagan saknas.",
+          "Bestäm vem som får stoppa och vem som informerar användarna. En [kill switch] kan stänga en viss funktion. En [rollback] återställer en tidigare version. I båda fallen måste ni skydda redan mottagna ärenden och kontrollera dem innan ni öppnar igen."
+        ],
+        [
+          "Lämna över ett fungerande arbetssätt",
+          "Efter öppningen behöver supporten instruktioner, kontaktvägar och tillgång till rätt information. Den som tar över [förvaltning] behöver känna till kända fel, larm, ansvar, utbildningsbehov och hur nyttan ska följas upp.",
+          "Dokumentera även [teknisk skuld]. Om en tillfällig lösning kräver manuell kontroll varje dag behöver någon uppskatta följdkostnaden och planera när den ska ersättas. Jämför sedan exempelvis supportärenden per hundra ansökningar före och efter lanseringen."
+        ]
+      ],
+      "quiz": [
+        {
+          "title": "Ny statusvy",
+          "prompt": "Ett önskemål om en ny statusvy kommer dagen före öppning. Vad gör du först?",
+          "answer": [
+            "Beskriv ändringens nytta, risk, tidsåtgång och testbehov för den som får besluta.",
+            "Ett ändringsråd kan hjälpa till att bedöma följderna. Kontrollera mandat och beslut innan ni lägger till något i den planerade leveransen."
+          ],
+          "choices": [
+            "Beskriv ändringens nytta, risk, tidsåtgång och testbehov för den som får besluta.",
+            "Ta upp den i ändringsrådet och behandla varje diskussion där som ett automatiskt godkännande.",
+            "Beställ utveckling direkt utan att ändra planen.",
+            "Radera önskemålet eftersom en låst leverans aldrig får ändras."
+          ],
+          "trap": "Ett ändringsråd kan hjälpa till att bedöma följderna. Kontrollera mandat och beslut innan ni lägger till något i den planerade leveransen."
+        },
+        {
+          "title": "Avbruten ansökan",
+          "prompt": "Servern sparar ansökan men nätet bryts innan svaret når användaren. Vilket test är centralt före öppning?",
+          "answer": [
+            "Gör ett nytt försök för samma ansökan och kontrollera att bara ett ärende har skapats.",
+            "Fler instanser kan hantera mer trafik. De avgör inte om två försök gäller samma ansökan. Kontrollera både antalet ärenden och beskedet som användaren får."
+          ],
+          "choices": [
+            "Gör ett nytt försök för samma ansökan och kontrollera att bara ett ärende har skapats.",
+            "Starta fler containrar och räkna med att högre kapacitet hindrar dubbla ärenden.",
+            "Mät bara hur länge startsidans bild visas.",
+            "Ta bort alla mottagna ansökningar när ett svar uteblir."
+          ],
+          "trap": "Fler instanser kan hantera mer trafik. De avgör inte om två försök gäller samma ansökan. Kontrollera både antalet ärenden och beskedet som användaren får."
+        },
+        {
+          "title": "Stoppa piloten",
+          "prompt": "Piloten stoppas när en bilaga saknas trots positivt kvitto. Vad är skillnaden mellan kill switch och rollback?",
+          "answer": [
+            "Den första kan stänga en funktion. Den andra återgår till en tidigare version.",
+            "En tidigare programversion garanterar inte att data återställs. Skydda mottagna ärenden, stäm av vilka som drabbats och testa före återöppning."
+          ],
+          "choices": [
+            "Den första kan stänga en funktion. Den andra återgår till en tidigare version.",
+            "Den första kan stänga en funktion. Den andra återställer automatiskt även alla förlorade bilagor.",
+            "Båda åtgärderna raderar de ärenden som nyss togs emot.",
+            "En rollback stänger en enstaka knapp medan en kill switch alltid installerar om hela systemet."
+          ],
+          "trap": "En tidigare programversion garanterar inte att data återställs. Skydda mottagna ärenden, stäm av vilka som drabbats och testa före återöppning."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    [
+      "projektmål",
+      "Det konkreta resultat som projektet ska leverera inom sina ramar.",
+      [
+        "calendar-days",
+        "Avtalat datum"
+      ],
+      [
+        "laptop",
+        "Klar tjänst"
+      ]
+    ],
+    [
+      "effektmål",
+      "Den förändring man vill se när resultatet används, till exempel färre frågor till supporten.",
+      [
+        "laptop",
+        "Tjänsten öppnar"
+      ],
+      [
+        "headphones",
+        "Färre samtal"
+      ]
+    ],
+    [
+      "vattenfallsmodellen",
+      "Projektet går från fas till fas. Resultatet från ett steg blir underlag för nästa.",
+      [
+        "clipboard-list",
+        "Krav"
+      ],
+      [
+        "code-xml",
+        "Bygg"
+      ],
+      [
+        "clipboard-check",
+        "Test"
+      ]
+    ],
+    [
+      "iterativt",
+      "Man provar samma lösning flera gånger och ändrar den utifrån vad man lär sig.",
+      [
+        "file-text",
+        "Utkast"
+      ],
+      [
+        "eye",
+        "Test"
+      ],
+      [
+        "pen-line",
+        "Ny version"
+      ]
+    ],
+    [
+      "inkrementellt",
+      "Man lägger till fungerande delar en i taget. Varje leverans utökar det som redan finns.",
+      [
+        "paperclip",
+        "Bifoga"
+      ],
+      [
+        "file-check-2",
+        "Även kvitto"
+      ],
+      [
+        "search",
+        "Även status"
+      ]
+    ],
+    [
+      "beroende",
+      "Något som måste finnas eller vara klart för att du ska kunna gå vidare.",
+      [
+        "key-round",
+        "Få åtkomst"
+      ],
+      [
+        "flask-conical",
+        "Testa"
+      ]
+    ],
+    [
+      "integrationstest",
+      "En kontroll av att två eller flera delar kan skicka, ta emot och tolka uppgifter tillsammans.",
+      [
+        "laptop",
+        "Webb"
+      ],
+      [
+        "send",
+        "Bilaga"
+      ],
+      [
+        "server",
+        "Mottagare"
+      ]
+    ],
+    [
+      "frontend",
+      "Den del av programmet som användaren ser och styr, som knappar och fält.",
+      [
+        "user-round",
+        "Du"
+      ],
+      [
+        "mouse-pointer-click",
+        "Klick"
+      ],
+      [
+        "laptop",
+        "Formulär"
+      ]
+    ],
+    [
+      "backend",
+      "Koden på serversidan som tar emot förfrågningar, tillämpar regler och hanterar data.",
+      [
+        "paperclip",
+        "Fil"
+      ],
+      [
+        "server",
+        "Storleksregel"
+      ],
+      [
+        "circle-check",
+        "Godkänd"
+      ]
+    ],
+    [
+      "databas",
+      "En ordnad samling uppgifter där program kan spara, söka efter och ändra information.",
+      [
+        "file-text",
+        "Bokning"
+      ],
+      [
+        "database",
+        "Sparad post"
+      ],
+      [
+        "file-search",
+        "Sök på id"
+      ]
+    ],
+    [
+      "API",
+      "Ett gränssnitt med regler för vad ett program kan fråga efter och hur svaret ser ut.",
+      [
+        "laptop",
+        "Ledigt rum?"
+      ],
+      [
+        "server",
+        "API"
+      ],
+      [
+        "calendar-days",
+        "Tisdag kl. 9"
+      ]
+    ],
+    [
+      "integration",
+      "En fungerande koppling som för information mellan system så att den går att använda i nästa steg.",
+      [
+        "laptop",
+        "Bokning"
+      ],
+      [
+        "network",
+        "Koppling"
+      ],
+      [
+        "calendar-days",
+        "Reception"
+      ]
+    ],
+    [
+      "JSON",
+      "Ett textformat som bland annat parar ihop fältnamn med värden. Systemen måste vara överens om betydelsen.",
+      [
+        "code-xml",
+        "”rum”"
+      ],
+      [
+        "map-pin",
+        "”A12”"
+      ]
+    ],
+    [
+      "testmiljö",
+      "En avskild plats där teamet kan pröva systemet utan att störa riktiga användare.",
+      [
+        "flask-conical",
+        "Testkopia"
+      ],
+      [
+        "file-question-mark",
+        "Låtsasfall"
+      ],
+      [
+        "bug",
+        "Hitta fel"
+      ]
+    ],
+    [
+      "DevOps",
+      "Utveckling och drift delar ansvaret för att bygga, leverera och lära av tjänsten i drift.",
+      [
+        "code-xml",
+        "Bygg"
+      ],
+      [
+        "rocket",
+        "Släpp"
+      ],
+      [
+        "refresh-cw",
+        "Följ upp"
+      ]
+    ],
+    [
+      "versionshantering",
+      "En historik som visar hur innehållet ändras och hjälper teamet hitta rätt version.",
+      [
+        "files",
+        "Version 1"
+      ],
+      [
+        "git-commit-horizontal",
+        "Ändring"
+      ],
+      [
+        "file-check-2",
+        "Version 2"
+      ]
+    ],
+    [
+      "commit",
+      "En sparad ändring i versionshistoriken med ett eget id och en beskrivning.",
+      [
+        "pen-line",
+        "Ändra kod"
+      ],
+      [
+        "git-commit-horizontal",
+        "Spara punkt"
+      ],
+      [
+        "history",
+        "Historik"
+      ]
+    ],
+    [
+      "backlogg",
+      "En ordnad lista över behov, fel och förbättringar. Det kan återstå både beslut och tidsplanering.",
+      [
+        "lightbulb",
+        "Önskemål"
+      ],
+      [
+        "list-todo",
+        "Prioritera"
+      ]
+    ],
+    [
+      "CI",
+      "Continuous Integration innebär att utvecklarna ofta för samman kod och kör automatiska kontroller.",
+      [
+        "git-pull-request",
+        "Dela kod"
+      ],
+      [
+        "blocks",
+        "Bygg"
+      ],
+      [
+        "clipboard-check",
+        "Testa"
+      ]
+    ],
+    [
+      "Continuous Delivery",
+      "Efter automatiska kontroller finns en version som går att driftsätta när teamet beslutar det.",
+      [
+        "clipboard-check",
+        "Testad"
+      ],
+      [
+        "package-check",
+        "Redo"
+      ],
+      [
+        "circle-pause",
+        "Invänta beslut"
+      ]
+    ],
+    [
+      "Driftsättning",
+      "Att lägga en version på plats i den miljö där den ska köras. Funktionen kan fortfarande vara avstängd.",
+      [
+        "package",
+        "Version"
+      ],
+      [
+        "server",
+        "Installerad"
+      ]
+    ],
+    [
+      "release",
+      "Tillfället då användarna får tillgång till en funktion eller version.",
+      [
+        "lock-keyhole",
+        "Stängd"
+      ],
+      [
+        "users-round",
+        "Tillgänglig"
+      ]
+    ],
+    [
+      "UI",
+      "User interface är gränssnittet som du använder, till exempel skärmens fält, texter och knappar.",
+      [
+        "laptop",
+        "Skärm"
+      ],
+      [
+        "mouse-pointer-click",
+        "Knapp"
+      ]
+    ],
+    [
+      "UX",
+      "User experience är hur personen upplever hela användningen, från första försöket till resultatet.",
+      [
+        "user-round",
+        "Behov"
+      ],
+      [
+        "route",
+        "Hela resan"
+      ],
+      [
+        "smile",
+        "Upplevelse"
+      ]
+    ],
+    [
+      "Design Thinking",
+      "Ett sätt att lösa problem där man utgår från människors behov och testar idéer med dem.",
+      [
+        "users-round",
+        "Förstå"
+      ],
+      [
+        "lightbulb",
+        "Skissa"
+      ],
+      [
+        "refresh-cw",
+        "Prova igen"
+      ]
+    ],
+    [
+      "Empathize",
+      "Steget där ni lyssnar på och följer människor för att förstå hur deras vardag ser ut.",
+      [
+        "messages-square",
+        "Lyssna"
+      ],
+      [
+        "eye",
+        "Iaktta"
+      ],
+      [
+        "heart-handshake",
+        "Förstå"
+      ]
+    ],
+    [
+      "observation",
+      "Det du faktiskt kan se eller höra, till exempel att en person öppnar samma mejl tre gånger.",
+      [
+        "eye",
+        "Titta"
+      ],
+      [
+        "mail",
+        "Tre öppningar"
+      ]
+    ],
+    [
+      "empatikarta",
+      "En bild av vad en person säger, gör, tänker och känner. Skilj det ni vet från era tolkningar.",
+      [
+        "messages-square",
+        "Säger, gör"
+      ],
+      [
+        "map",
+        "Samla"
+      ],
+      [
+        "heart-handshake",
+        "Tänker, känner"
+      ]
+    ],
+    [
+      "användarresa",
+      "En tidsordnad bild av vad personen gör och upplever för att nå sitt mål, även mellan olika kanaler.",
+      [
+        "laptop",
+        "Anmäl"
+      ],
+      [
+        "mail",
+        "Etikett"
+      ],
+      [
+        "package",
+        "Ombud"
+      ]
+    ],
+    [
+      "Fem varför",
+      "En metod där följdfrågor hjälper gruppen att hitta orsaken bakom ett problem. Antalet frågor kan variera.",
+      [
+        "circle-help",
+        "Varför?"
+      ],
+      [
+        "message-circle-question",
+        "Följdfråga"
+      ],
+      [
+        "search",
+        "Orsak"
+      ]
+    ],
+    [
+      "Double Diamond",
+      "Två omgångar av att öppna upp och välja. Först väljer ni problem och sedan lösning.",
+      [
+        "waypoints",
+        "Undersök"
+      ],
+      [
+        "target",
+        "Välj behov"
+      ],
+      [
+        "lightbulb",
+        "Prova idéer"
+      ]
+    ],
+    [
+      "Define",
+      "Här sorterar ni det ni lärt er och väljer ett tydligt problem att gå vidare med.",
+      [
+        "messages-square",
+        "Berättelser"
+      ],
+      [
+        "layers",
+        "Mönster"
+      ],
+      [
+        "target",
+        "Problem"
+      ]
+    ],
+    [
+      "problemformulering",
+      "En kort text som beskriver vem som har svårt med vad och vilken följd det får.",
+      [
+        "user-round",
+        "Vem?"
+      ],
+      [
+        "circle-alert",
+        "Hinder"
+      ],
+      [
+        "frown",
+        "Följd"
+      ]
+    ],
+    [
+      "POV",
+      "Point of View är en mening ur användarens perspektiv som kopplar ett behov till orsaken bakom det.",
+      [
+        "user-round",
+        "Kund"
+      ],
+      [
+        "map-pin",
+        "Rätt ombud"
+      ],
+      [
+        "route",
+        "Slippa omväg"
+      ]
+    ],
+    [
+      "Hur kan vi-fråga",
+      "En öppen fråga som gör ett konkret behov till utgångspunkt för flera olika idéer.",
+      [
+        "target",
+        "Ett behov"
+      ],
+      [
+        "message-circle-question",
+        "Hur kan vi?"
+      ],
+      [
+        "waypoints",
+        "Flera förslag"
+      ]
+    ],
+    [
+      "Ideate",
+      "Steget där ni tar fram många olika lösningar på samma problem innan ni väljer ut några.",
+      [
+        "target",
+        "Problem"
+      ],
+      [
+        "lightbulb",
+        "Idé"
+      ],
+      [
+        "layers",
+        "Fler idéer"
+      ]
+    ],
+    [
+      "facilitator",
+      "Den som leder arbetet i gruppen, håller tiden och hjälper fler att komma till tals.",
+      [
+        "timer",
+        "Håll tid"
+      ],
+      [
+        "users-round",
+        "Fördela ordet"
+      ],
+      [
+        "clipboard-list",
+        "Samla idéer"
+      ]
+    ],
+    [
+      "MoSCoW",
+      "En sortering efter hur viktigt något är just nu. Måste, bör, kan eller får vänta till senare.",
+      [
+        "list-todo",
+        "Behov"
+      ],
+      [
+        "flag",
+        "Måste nu"
+      ],
+      [
+        "circle-pause",
+        "Kan vänta"
+      ]
+    ],
+    [
+      "prototyp",
+      "En enkel modell som gör att någon kan prova en idé innan den är färdigbyggd.",
+      [
+        "pencil",
+        "Skiss"
+      ],
+      [
+        "panels-top-left",
+        "Modell"
+      ],
+      [
+        "mouse-pointer-click",
+        "Prova"
+      ]
+    ],
+    [
+      "användartest",
+      "Du ger någon en uppgift och ser hur personen löser den utan att avslöja vägen.",
+      [
+        "clipboard-list",
+        "Uppgift"
+      ],
+      [
+        "user-round",
+        "Deltagare"
+      ],
+      [
+        "eye",
+        "Iaktta"
+      ]
+    ],
+    [
+      "iteration",
+      "En omgång där du gör en version, provar den och använder lärdomarna i nästa version.",
+      [
+        "file-text",
+        "Försök 1"
+      ],
+      [
+        "messages-square",
+        "Respons"
+      ],
+      [
+        "refresh-cw",
+        "Försök 2"
+      ]
+    ],
+    [
+      "user story",
+      "En kort beskrivning av vem som vill kunna göra något och vilken nytta det ger.",
+      [
+        "user-round",
+        "Som vem?"
+      ],
+      [
+        "target",
+        "Vill vad?"
+      ],
+      [
+        "hand-heart",
+        "Till vilken nytta?"
+      ]
+    ],
+    [
+      "acceptanskriterium",
+      "Ett tydligt villkor som avgör om en del av lösningen kan godkännas.",
+      [
+        "calendar-days",
+        "Ny tid syns?"
+      ],
+      [
+        "clipboard-check",
+        "Ja eller nej"
+      ]
+    ],
+    [
+      "scope",
+      "Projektets omfattning. Beskriver vad som ingår i leveransen och vad som ligger utanför uppdraget.",
+      [
+        "list-checks",
+        "Önskemål"
+      ],
+      [
+        "package-check",
+        "Ingår"
+      ],
+      [
+        "package-x",
+        "Utanför"
+      ]
+    ],
+    [
+      "WBS",
+      "Work Breakdown Structure delar upp projektets resultat i mindre delar som går att planera och fördela.",
+      [
+        "package",
+        "Hela tjänsten"
+      ],
+      [
+        "boxes",
+        "Leveranser"
+      ],
+      [
+        "blocks",
+        "Delar"
+      ]
+    ],
+    [
+      "kapacitet",
+      "Den tid eller arbetsmängd som en resurs faktiskt kan bidra med under en viss period.",
+      [
+        "calendar-days",
+        "Två veckor"
+      ],
+      [
+        "timer",
+        "2 h per vecka"
+      ],
+      [
+        "clipboard-check",
+        "4 h möjliga"
+      ]
+    ],
+    [
+      "TCO",
+      "Total Cost of Ownership är vad ett alternativ kostar sammanlagt under en bestämd tid.",
+      [
+        "package",
+        "Köp"
+      ],
+      [
+        "users-round",
+        "Eget arbete"
+      ],
+      [
+        "server",
+        "Drift"
+      ]
+    ],
+    [
+      "känslighetsanalys",
+      "Ändra ett antagande och räkna igen. Då ser du om beslutet håller när förutsättningarna ändras.",
+      [
+        "chart-no-axes-column",
+        "Grundkalkyl"
+      ],
+      [
+        "settings-2",
+        "Höj driftpris"
+      ],
+      [
+        "scale",
+        "Jämför igen"
+      ]
+    ],
+    [
+      "nollmätning",
+      "Ett värde från tiden före ändringen som du kan jämföra utfallet med senare.",
+      [
+        "headphones",
+        "Samtal före"
+      ],
+      [
+        "rocket",
+        "Start"
+      ],
+      [
+        "chart-no-axes-combined",
+        "Mät igen"
+      ]
+    ],
+    [
+      "komponenttest",
+      "Du kontrollerar en avgränsad del för sig, exempelvis om en storleksregel stoppar en för stor fil.",
+      [
+        "paperclip",
+        "Stor fil"
+      ],
+      [
+        "blocks",
+        "En regel"
+      ],
+      [
+        "circle-x",
+        "Avvisad"
+      ]
+    ],
+    [
+      "systemtest",
+      "En kontroll av att det sammansatta systemet fungerar genom ett helt flöde.",
+      [
+        "cloud-upload",
+        "Skicka"
+      ],
+      [
+        "database",
+        "Spara"
+      ],
+      [
+        "file-check-2",
+        "Kvitto"
+      ]
+    ],
+    [
+      "acceptanstest",
+      "Verksamheten provar om det som levererats räcker för att klara de överenskomna uppgifterna.",
+      [
+        "users-round",
+        "Verksamhet"
+      ],
+      [
+        "clipboard-list",
+        "Villkor"
+      ],
+      [
+        "clipboard-check",
+        "Beslut"
+      ]
+    ],
+    [
+      "testfall",
+      "En beskrivning av vad testaren börjar med, vad som görs och vad som ska hända.",
+      [
+        "file-text",
+        "Testdata"
+      ],
+      [
+        "list-todo",
+        "Steg"
+      ],
+      [
+        "target",
+        "Förväntat"
+      ]
+    ],
+    [
+      "Spårbarhet",
+      "Att kunna följa sambandet mellan exempelvis ett krav, testet som prövar det och resultatet.",
+      [
+        "clipboard-list",
+        "KR-01"
+      ],
+      [
+        "flask-conical",
+        "Test 4"
+      ],
+      [
+        "file-check-2",
+        "Protokoll"
+      ]
+    ],
+    [
+      "omtest",
+      "Kör samma test som tidigare visade ett fel för att kontrollera att rättningen fungerar.",
+      [
+        "bug",
+        "Ursprungligt fel"
+      ],
+      [
+        "code-xml",
+        "Rättning"
+      ],
+      [
+        "repeat-2",
+        "Samma test"
+      ]
+    ],
+    [
+      "regressionstest",
+      "Kontrollera att en ändring inte förstört något annat som tidigare fungerade.",
+      [
+        "git-commit-horizontal",
+        "Ny ändring"
+      ],
+      [
+        "history",
+        "Äldre funktion"
+      ],
+      [
+        "circle-check",
+        "Fungerar?"
+      ]
+    ],
+    [
+      "riskbaserad testning",
+      "Ordna testerna efter hur troligt ett fel är och hur allvarliga följderna kan bli.",
+      [
+        "circle-alert",
+        "Risk"
+      ],
+      [
+        "scale",
+        "Bedöm följd"
+      ],
+      [
+        "flag",
+        "Testa först"
+      ]
+    ],
+    [
+      "GDPR",
+      "EU:s dataskyddsförordning innehåller regler för hur personuppgifter får samlas in, användas och skyddas.",
+      [
+        "user-round",
+        "Person"
+      ],
+      [
+        "file-text",
+        "Uppgifter"
+      ],
+      [
+        "shield-check",
+        "Skydd"
+      ]
+    ],
+    [
+      "personuppgift",
+      "Information som går att koppla till en levande person, direkt eller tillsammans med annan information.",
+      [
+        "bookmark",
+        "Kod K2"
+      ],
+      [
+        "database",
+        "Register"
+      ],
+      [
+        "user-round",
+        "Person"
+      ]
+    ],
+    [
+      "pseudonymisering",
+      "Byt ut en identifierare mot en kod. Med kompletterande information går personen fortfarande att hitta.",
+      [
+        "bookmark",
+        "Kod K2"
+      ],
+      [
+        "key-round",
+        "Kodnyckel"
+      ],
+      [
+        "user-round",
+        "Person"
+      ]
+    ],
+    [
+      "anonymisering",
+      "Uppgifterna bearbetas så att det med rimliga medel inte längre går att identifiera personen.",
+      [
+        "users-round",
+        "Persondata"
+      ],
+      [
+        "eraser",
+        "Ta bort koppling"
+      ],
+      [
+        "chart-no-axes-column",
+        "Anonym statistik"
+      ]
+    ],
+    [
+      "rättslig grund",
+      "Det rättsliga stöd som krävs för en viss behandling av personuppgifter, till exempel en rättslig förpliktelse.",
+      [
+        "target",
+        "Syfte"
+      ],
+      [
+        "scale",
+        "Lagligt stöd"
+      ],
+      [
+        "clipboard-check",
+        "Bedömning"
+      ]
+    ],
+    [
+      "uppgiftsminimering",
+      "Använd bara de personuppgifter som är relevanta och nödvändiga för det bestämda syftet.",
+      [
+        "clipboard-list",
+        "Alla fält"
+      ],
+      [
+        "eraser",
+        "Ta bort"
+      ],
+      [
+        "mail",
+        "Bara e-post"
+      ]
+    ],
+    [
+      "personuppgiftsansvarig",
+      "Den som bestämmer varför och på vilka väsentliga sätt personuppgifter ska behandlas.",
+      [
+        "users-round",
+        "Kommunen"
+      ],
+      [
+        "target",
+        "Bestämmer syfte"
+      ],
+      [
+        "settings-2",
+        "Väljer hur"
+      ]
+    ],
+    [
+      "personuppgiftsbiträde",
+      "En part som hanterar personuppgifter på uppdrag av och enligt instruktioner från den ansvarige.",
+      [
+        "file-check-2",
+        "Instruktion"
+      ],
+      [
+        "server",
+        "Driftpartner"
+      ]
+    ],
+    [
+      "sekretessprövning",
+      "Myndigheten bedömer med stöd av lag vilka uppgifter som får lämnas ut och vilka som måste skyddas.",
+      [
+        "file-search",
+        "Granska"
+      ],
+      [
+        "scale",
+        "Pröva"
+      ],
+      [
+        "files",
+        "Lämna ut delar"
+      ]
+    ],
+    [
+      "mänsklig granskning",
+      "En person jämför AI-svaret med underlaget och tar ställning till fel och utelämnade uppgifter.",
+      [
+        "file-text",
+        "Original"
+      ],
+      [
+        "scan-eye",
+        "Jämför"
+      ],
+      [
+        "file-check-2",
+        "Kontrollerat"
+      ]
+    ],
+    [
+      "ändringsbegäran",
+      "Ett dokumenterat förslag till ändring som går att bedöma innan någon får klartecken att börja.",
+      [
+        "lightbulb",
+        "Förslag"
+      ],
+      [
+        "scale",
+        "Följder"
+      ],
+      [
+        "clipboard-check",
+        "Beslut"
+      ]
+    ],
+    [
+      "CAB",
+      "Change Advisory Board är en grupp som bedömer ändringar, risker och följder inför beslut.",
+      [
+        "file-question-mark",
+        "Ändring"
+      ],
+      [
+        "users-round",
+        "Ändringsråd"
+      ],
+      [
+        "clipboard-list",
+        "Underlag"
+      ]
+    ],
+    [
+      "container",
+      "En avgränsad körmiljö för ett program med det som krävs för att det ska fungera.",
+      [
+        "package",
+        "Avbild"
+      ],
+      [
+        "play",
+        "Starta"
+      ],
+      [
+        "blocks",
+        "Körande program"
+      ]
+    ],
+    [
+      "Kubernetes",
+      "Ett system som sköter driften av containrar, till exempel startar om dem eller ändrar antalet enligt regler.",
+      [
+        "settings-2",
+        "Regler"
+      ],
+      [
+        "network",
+        "Fördelning"
+      ],
+      [
+        "boxes",
+        "Flera kopior"
+      ]
+    ],
+    [
+      "pilot",
+      "Ett begränsat införande där en mindre grupp använder tjänsten så att teamet kan upptäcka problem tidigt.",
+      [
+        "user-round",
+        "Liten grupp"
+      ],
+      [
+        "eye",
+        "Följ upp"
+      ],
+      [
+        "users-round",
+        "Öppna för fler?"
+      ]
+    ],
+    [
+      "stoppkriterium",
+      "En tydlig gräns för när den ansvarige ska pausa eller avbryta ett införande.",
+      [
+        "bug",
+        "Bekräftat fel"
+      ],
+      [
+        "flag",
+        "Gräns nådd"
+      ],
+      [
+        "circle-pause",
+        "Stoppa"
+      ]
+    ],
+    [
+      "kill switch",
+      "En teknisk avstängningsknapp som gör att en viss funktion snabbt kan stoppas.",
+      [
+        "circle-alert",
+        "Fel i uppladdning"
+      ],
+      [
+        "circle-pause",
+        "Stäng funktionen"
+      ]
+    ],
+    [
+      "rollback",
+      "Återgå till en tidigare version. Kontrollera även att uppgifter från tiden efter uppdateringen finns kvar.",
+      [
+        "package-x",
+        "Version 2"
+      ],
+      [
+        "undo-2",
+        "Återgå"
+      ],
+      [
+        "package-check",
+        "Version 1"
+      ]
+    ],
+    [
+      "förvaltning",
+      "Arbetet med att hålla tjänsten användbar, säker och uppdaterad efter att projektet har avslutats.",
+      [
+        "rocket",
+        "Lansering"
+      ],
+      [
+        "headphones",
+        "Support"
+      ],
+      [
+        "refresh-cw",
+        "Underhåll"
+      ]
+    ],
+    [
+      "teknisk skuld",
+      "En teknisk genväg eller brist som gör framtida underhåll och ändringar mer arbetskrävande.",
+      [
+        "timer",
+        "Spara tid nu"
+      ],
+      [
+        "bug",
+        "Merarbete"
+      ],
+      [
+        "settings-2",
+        "Rätta senare"
+      ]
+    ]
+  ]
+}
+</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -3916,9 +6459,9 @@ const unit=n=>items.filter(x=>x.type!=='exam'&&(!n||x.n===n));
 const count=(n,type)=>unit(n).filter(x=>type==='card'?x.type==='card':x.type!=='card').length;
 const pct=(val,max)=>max?(val/max*100):0;
 const bar=(val,max)=>`<span class="track" aria-hidden="true"><span style="width:${pct(val,max)}%"></span></span>`;
-const navs=[['start','layout-grid','Översikt'],['fragor','list-checks','Frågor'],['kort','layers','Flashcards'],['prov','notebook-pen','Övningstenta'],['repetera','rotate-ccw','Repetera']];
+const navs=[['start','layout-grid','Översikt'],['fragor','list-checks','Frågor'],['kort','layers','Flashcards'],['prov','notebook-pen','Övningstenta'],['repetera','rotate-ccw','Repetera'],['lararfragor','clipboard-pen-line','Lärarens instuderingsfrågor'],['lektioner','library-big','alla lektioner']];
 const typeName={card:'Flashcard',mc:'Flervalsfråga',write:'Skrivfråga',exam:'Tentafall'};
-const names={fragor:'Instuderingsfrågor',kort:'Flashcards',prov:'Övningstenta',repetera:'Repetera'};
+const names={lektioner:'Alla lektioner',lararfragor:'Lärarens instuderingsfrågor',fragor:'Instuderingsfrågor',kort:'Flashcards',prov:'Övningstenta',repetera:'Repetera'};
 const crumb=(title='Översikt',path='start')=>link(title,path,'arrow-left','back');
 let focusOnly=!!state.focus,route=[],page='',param='',mode='',toastTimer;
 const modal=$('#modal'),main=$('#main');
@@ -3934,16 +6477,18 @@ function render(reset=true){
  route=location.hash.slice(1).split('/');[page,param='']=route;
  page=page||'start';
  if(!Object.hasOwn(names,page)&&page!=='omrade'&&page!=='pass')page='start';
- if(page==='pass'&&(!Object.hasOwn(names,param)||!state.runs[param]))page='start';
+ if(page==='pass'&&(!['fragor','kort','prov','repetera'].includes(param)||!state.runs[param]))page='start';
  if(page==='omrade'&&!topics[+param-1])page='start';
  mode=page==='pass'?param:page;
  document.documentElement.classList.toggle('large',!!state.large);
  document.title=(names[mode]||topics[+param-1]?.title||'IT-projektledning')+' | Tentakoll';
  nav();
- main.innerHTML=page==='start'?overview():page==='omrade'?lesson(+param):page==='pass'?practice():setup();
+ currentStudy=null;
+ main.innerHTML=page==='lararfragor'?exercise(0):page==='lektioner'?lecturePage():page==='start'?overview():page==='omrade'?lesson(+param):page==='pass'?practice():setup();
  if(page==='omrade'||page==='pass')linkTerms(main);
  save();
- if(page!=="pass" && names[page]) updateSetup(); if(page==="pass"&&!state.runs[mode].finished){state.back=mode;save()} if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
+ if(currentStudy)adjustStudyIndex();
+  if(["fragor","kort","prov","repetera"].includes(page))updateSetup(); if(page==="pass"&&!state.runs[mode].finished){state.back=mode;save()} if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
  if(page==='omrade'&&route[2]){let el=document.getElementById('p'+Number(route[2]));if(el){el.scrollIntoView({block:'start'});el.focus({preventScroll:true})}}
 }
 function overview(){
@@ -4660,11 +7205,12 @@ function sources(){
 }
 function options(){
  const rows=[['Lästa områden',state.seen.length,10],['Instuderingsfrågor',unit().filter(x=>x.type!=='card'&&correct(x)).length,count(0,'mc')],['Flashcards',unit().filter(x=>x.type==='card'&&correct(x)).length,count(0,'card')],['Tentafall',items.filter(x=>x.type==='exam'&&correct(x)).length,12]];
+ rows.push(['Lärarens frågor övade',studied(0,questions.length),questions.length],['Lektionsfrågor övade',lectures.reduce((s,t,i)=>s+studied(i+1,t.quiz.length),0),lectures.reduce((s,t)=>s+t.quiz.length,0)]);
  showModal('Mina framsteg',`<p>Senaste försöket räknas för varje fråga och kort.</p>
  ${rows.map(([t,d,n])=>`<div class="stats"><div class="sum"><span>${t}</span><b>${d} av ${n}</b></div>${bar(d,n)}</div>`).join('')}
  ${link('Repetera ('+misses().length+')','repetera','rotate-ccw','plain')}
  <h3>Visning</h3><label class="fontSize"><input type="checkbox" id="large" ${state.large?'checked':''}> Större text</label>
- <h3>Spara och flytta framsteg</h3><p>${memoryOnly?'Automatisk lagring fungerar inte här.':'Sidan sparar i den här webbläsaren för just den här filen.'} Exportera innan du flyttar filen, rensar webbläsaren eller byter enhet. Säkerhetskopian innehåller lästa områden, resultat och repetitionskö. Pågående pass och fritextsvar stannar i webbläsaren.</p>
+ <h3>Spara och flytta framsteg</h3><p>${memoryOnly?'Automatisk lagring fungerar inte här.':'Sidan sparar i den här webbläsaren för just den här filen.'} Exportera innan du flyttar filen, rensar webbläsaren eller byter enhet. Säkerhetskopian innehåller lästa områden, resultat, jämförelsemarkeringar och repetitionskö. Pågående pass och fritextsvar stannar i webbläsaren.</p>
  <div class="actions">${button('Exportera','export','download','btn primary')}${button('Importera','import','upload')}</div><input hidden type="file" id="backup" accept=".json,application/json"><div role="alert" id="importError"></div>
  <hr>${button('Nollställ mina framsteg','reset','rotate-ccw','plain danger')}`);
 }
@@ -4672,12 +7218,16 @@ const fold=s=>s.toLocaleLowerCase('sv-SE').normalize('NFD').replace(/[\u0300-\u0
 function find(text){
  const v=fold(text),terms=v.split(/\s+/);
  const list=topics.flatMap(t=>[[t.title,t.sub+' '+t.intro,0,t.n],...t.less.map(([title,p,ex],i)=>[title,p+' '+ex,i+1,t.n])])
+ .concat(v?[
+  ...lectures.map((x,i)=>[x.title,x.intro+' '+x.sections.flat().join(' '),0,i+1,'lektioner/'+(i+1),'Lektion '+(i+1)]),
+  ...questions.map((x,i)=>[x.title,x.prompt,0,x.topic,studyHref(0,i),'Lärarens fråga '+(i+1)])
+ ]:[])
  .filter(([a,b,i,n])=>v?terms.every(w=>fold(a+' '+b).includes(w)):!i)
  .sort((a,b)=>!v?0:Number(fold(b[0]).includes(v))-Number(fold(a[0]).includes(v)));
- $('#matches').innerHTML=list.length?list.map(([name,body,i,n])=>`<a href="#omrade/${n}${i?'/'+i:''}">${art(n)}<span><small>Område ${n}${i?' · '+topics[n-1].title:''}</small><b>${name}</b></span>${icon('chevron-right',17)}</a>`).join(''):'<p>Inga träffar. Prova ett kortare ord eller sök på en förkortning.</p>';
+ $('#matches').innerHTML=list.length?list.map(([name,body,i,n,href,label])=>`<a href="#${href||`omrade/${n}${i?'/'+i:''}`}">${art(n)}<span><small>${label||'Område '+n}${i?' · '+topics[n-1].title:''}</small><b>${name}</b></span>${icon('chevron-right',17)}</a>`).join(''):'<p>Inga träffar. Prova ett kortare ord eller sök på en förkortning.</p>';
 }
 function exportState(){
- const {version,grades,seen}=state,blob=new Blob([JSON.stringify({version,grades,seen},null,2)],{type:'application/json'});
+ const {version,grades,seen}=state,blob=new Blob([JSON.stringify({version,grades,seen,study:readStudy(state.study)},null,2)],{type:'application/json'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Tentakoll-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
 }
 async function loadBackup(file){
@@ -4687,7 +7237,7 @@ async function loadBackup(file){
   const x=JSON.parse(await file.text());
   if(!valid(x)||Array.isArray(x.grades))throw Error();
   if(!confirm('Ersätta framsteg och pågående pass med den valda säkerhetskopian?'))return;
-  state={...emptyState(),grades:x.grades,seen:[...new Set(x.seen)],large:state.large};focusOnly=false;save();go('start');toast('Framstegen är inlästa.');
+  state={...emptyState(),grades:x.grades,study:readStudy(x.study),seen:[...new Set(x.seen)],large:state.large};focusOnly=false;save();go('start');toast('Framstegen är inlästa.');
  }catch(e){if($('#importError'))$('#importError').textContent='Kunde inte läsa filen. Välj en JSON-fil exporterad från Tentakoll.'}
 }
 document.addEventListener('input',e=>{
@@ -5029,6 +7579,7 @@ function openWord(el,lock=false){
  const tip=tipBox=document.createElement('div'),word=glossary[+el.dataset.word];
  tip.className='wordTip';tip.id='wordInfo';tip.setAttribute('role','tooltip');
  const title=document.createElement('b');title.textContent=word[0].split('|')[0];
+ if(word[2])tip.append(illustrate(word[2]));
  tip.append(title,word[1]);el.setAttribute('aria-describedby',tip.id);
  const parent=el.closest('dialog')||document.body;
  if(tip.showPopover)tip.setAttribute('popover','manual');
@@ -5059,6 +7610,222 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeWord){e.preve
 document.addEventListener('scroll',e=>{if(activeWord&&e.target!==tipBox)hideWord()},true);
 window.addEventListener('resize',hideWord);
 modal.addEventListener('close',hideWord);
+// Instuderingsfrågorna och lektionsövningarna delar vy, men sparas var för sig.
+const {questions,lectures,terms}=JSON.parse($('#study-material').textContent);
+const illustrated=new Map();
+for(const [term,definition,...frames] of terms){
+ illustrated.set(term,glossary.length);
+ glossary.push([term,definition,frames]);
+}
+function illustrate(frames){
+ const part=document.createElement('span');
+ part.className='concept-picture';
+ part.setAttribute('role','img');
+ part.setAttribute('aria-label',frames.map(f=>f[1]).join(' → '));
+ part.innerHTML=frames.map(([symbol,text])=>`<span>${icon(symbol,27)}${escapeText(text)}</span>`).join(icon('arrow-right',16));
+ return part;
+}
+function annotate(text){
+ return escapeText(text).replace(/\[([^\]]+)\]/g,(_,term)=>{
+  const idx=illustrated.get(term);
+  return `<button type="button" class="word" data-word="${idx}" aria-description="${escapeText(glossary[idx][1])}">${term}</button>`;
+ });
+}
+function lessonList(){
+ return `<div class="book-list">${crumb()}<h1>Alla lektioner</h1>
+ <p>Välj en lektion för att läsa om kursens exempel och öva på det du har läst.</p>
+ <div class="syllabus">${lectures.map(({title,date,quiz},i)=>{
+  const n=i+1,done=studied(n,quiz.length);
+  return `<a class="lesson-row t${n}" href="#lektioner/${n}">
+  ${spot(n)}<div><small>Lektion ${n} <span>·</span> ${date}</small><h2>${title}</h2>
+  ${done?`<span class="lesson-score">${icon('check',15)} ${done} av ${quiz.length} frågor övade</span>`:''}</div>${icon('chevron-right')}</a>`;
+ }).join('')}</div></div>`;
+}
+function lecturePage(){
+ const n=Number(param),entry=lectures[n-1];
+ if(!Number.isInteger(n)||!entry)return lessonList();
+ if(route[2]==='ova')return exercise(n);
+ const {title,date,intro,sections,quiz}=entry;
+ document.title=`Lektion ${n}. ${title} | Tentakoll`;
+ const practiceLink=link('Öva på lektion '+n,'lektioner/'+n+'/ova','clipboard-pen-line','btn primary');
+ const pages=`<div class="pager lesson-pager">
+ ${n>1?link('Lektion '+(n-1),'lektioner/'+(n-1),'chevron-left','back'):'<span></span>'}
+ ${n<lectures.length?link('Lektion '+(n+1),'lektioner/'+(n+1),'chevron-right','back forward-link'):link('Alla lektioner','lektioner','library-big','back')}</div>`;
+ return `<div class="intro-line">${crumb('Alla lektioner','lektioner')}<span>Lektion ${n} av ${lectures.length} · ${date}</span></div>
+ <div class="chapter t${n}">${spot(n)}<div><h1>${title}</h1><p>${intro}</p></div></div>
+ <div class="reader lecture"><article>
+ <p class="term-hint">${icon('mouse-pointer-click',19)}<span>Håll pekaren över ett <u>prickat ord</u> eller tryck på det för att se en bild och en förklaring.</span></p>
+ ${sections.map(([heading,...paras],i)=>`<section class="block" id="part${i}" tabindex="-1"><h2>${heading}</h2>${paras.map(t=>`<p>${annotate(t)}</p>`).join('')}</section>`).join('')}
+ <div class="lesson-end"><p>Prova det du har läst i ${quiz.length} frågor om lektion ${n}.</p>${practiceLink}</div>
+ <p class="tiny">Underlag från lektion ${n} den ${date}${n===9?' och gruppövningen den 22 december':''}. ${offsite('Kursen på itslearning',courseLink)}</p>${pages}</article>
+ <aside><div class="side-inner">${practiceLink}<div class="lecture-index"><h3>I den här lektionen</h3>
+ ${sections.map(([h],i)=>button(h,'chapterJump','','',i)).join('')}
+ ${pages}</div></div></aside></div>`;
+}
+// Bara resultat följer med vid export. Skrivna svar stannar på enheten.
+function readStudy(data){
+ const clean={};
+ for(let n=0;n<=lectures.length;n++){
+  const saved=data?.[n];
+  if(!saved)continue;
+  const list=n?lectures[n-1].quiz:questions;
+  clean[n]={format:saved.format==='mc'?'mc':'write',pos:Number.isInteger(saved.pos)&&list[saved.pos]?saved.pos:0,
+   rows:list.map((q,i)=>{
+    const row=saved.rows?.[i]||{};
+    return {compared:row.compared===true,pick:[0,1,2,3].includes(row.pick)?row.pick:null};
+   })};
+ }
+ return clean;
+}
+function studied(n,length,fmt){
+ const rows=state.study?.[n]?.rows;
+ let total=0;
+ for(let i=0;i<length;i++){
+  const row=rows?.[i];
+  if((fmt!=='mc'&&row?.compared)||(fmt!=='write'&&row?.pick!=null))total++;
+ }
+ return total;
+}
+const studyHref=(n,pos)=>`${n?'lektioner/'+n+'/ova':'lararfragor'}/${pos+1}`;
+const marks=['A','B','C','D'];
+const modelAnswer=q=>`<div class="study-model">${q.answer.map(p=>`<p>${escapeText(p)}</p>`).join('')}
+ ${q.sources?.length?`<small>${q.sources.map(x=>escapeText(x)).join(' · ')}</small>`:''}</div>`;
+let currentStudy=null;
+function exercise(n){
+ const list=n?lectures[n-1].quiz:questions;
+ state.study??={};
+ const deck=state.study[n]??={pos:0,format:'write',rows:[]};
+ const idx=Number(route[n?3:1])-1;
+ if(Number.isInteger(idx)&&list[idx])deck.pos=idx;
+ const {pos,format,rows}=deck,mc=format==='mc',q=list[pos],num=pos+1;
+ const response=rows[pos]??={};
+ const completed=studied(n,list.length,format);
+ const title=n?'Öva på lektion '+n:'Lärarens instuderingsfrågor';
+ const home=n?crumb('Tillbaka till lektion '+n,'lektioner/'+n):crumb();
+ const topic=n||q.topic;
+ currentStudy={n,list,deck,response};
+ // Ge även den första frågan en egen adress så att Bakåt återvänder till rätt fråga.
+ if(!route[n?3:1])try{history.replaceState(null,'','#'+studyHref(n,pos))}catch{}
+ document.title=`Fråga ${num} · ${title} | Tentakoll`;
+ function status(i){
+  const row=rows[i];
+  if(mc)return row?.pick==null?'':row.pick===0?'Rätt':'Fel';
+  return row?.compared?'Jämförd':row?.draft?'Påbörjad':'';
+ }
+ const jump=list.map((item,i)=>{
+  const s=status(i),iconName=s==='Fel'?'circle-x':s==='Påbörjad'?'pen-line':'circle-check';
+  return `<a href="#${studyHref(n,i)}" ${i===pos?'aria-current="step"':''}><span>${i+1}</span>${item.title}
+  ${s?`<span class="study-status ${s==='Fel'?'miss':''}" title="${s}" aria-label="${s}">${icon(iconName,17)}</span>`:''}</a>`;
+ }).join('');
+ const right=rows.filter(row=>row?.pick===0).length;
+ const stats=mc?`${right} rätt av ${completed} besvarade`:`${completed} av ${list.length} jämförda`;
+ const back=pos>0?link('Föregående',studyHref(n,pos-1),'chevron-left','back'):'<span></span>';
+ const remaining=list.findIndex((_,i)=>mc?rows[i]?.pick==null:!rows[i]?.compared);
+ const next=pos+1<list.length?link('Nästa fråga',studyHref(n,pos+1),'arrow-right','btn forward-link'):
+  remaining>=0&&remaining!==pos?link('Till fråga '+(remaining+1),studyHref(n,remaining),'arrow-right','btn forward-link'):'';
+ return `<div class="study">${home}<div class="study-head"><h1>${title}</h1>
+ <div class="segments" role="group" aria-label="Övningssätt">
+ <button data-act="studyMode" data-v="write" aria-pressed="${!mc}">${icon('pen-line',18)}Skriv eget svar</button>
+ <button data-act="studyMode" data-v="mc" aria-pressed="${mc}">${icon('list-checks',18)}Flervalsfrågor</button></div></div>
+ <div class="study-body"><aside><div class="study-side"><div class="progress-label"><strong>${mc?'Resultat':'Skrivsvar'}</strong><span>${stats}</span></div>
+ ${bar(completed,list.length)}<div class="study-index" role="navigation" aria-label="Välj fråga">${jump}</div>
+ <select id="studyJump" aria-label="Välj fråga">${list.map((item,i)=>option(i,`${i+1}. ${item.title}${status(i)?' ('+status(i)+')':''}`,i===pos)).join('')}</select>
+ </div></aside><div class="sheet t${topic}">
+ <div class="item-info">${art(topic)}<span>Fråga ${num} av ${list.length} <span>·</span> ${n?lectures[n-1].title:['', 'Utvecklingsmodeller och arbetssätt','Arkitektur, roller och beroenden','DevOps och arbetssätt'][topic]||'Personuppgifter och sekretess'}</span></div>
+ <h2 id="prompt">${escapeText(q.prompt)}</h2>
+ ${mc?choicesView(q,response):draftView(q,response)}
+ ${completed===list.length?`<div class="study-finish"><strong>${mc?'Du fick '+right+' rätt av '+list.length+'.':'Du har jämfört alla '+list.length+' svar.'}</strong>
+ ${mc&&right<list.length?link('Gå till första felet',studyHref(n,rows.findIndex(x=>x.pick>0)),'rotate-ccw','plain'):''}
+ ${button('Öva igen','restartStudy','refresh-cw','plain')}</div>`:''}
+ <div class="pager study-pager">${back}${next||((mc?response.pick!=null:response.compared)?link(n?'Läs lektionen':'Översikt',n?'lektioner/'+n:'start','book-open','btn'):'')}</div>
+ </div></div></div>`;
+}
+function draftView(q,row){
+ const visible=row.open&&row.draft?.trim();
+ return visible?`<div class="comparison" id="compare" tabindex="-1">
+ <div><h3>Ditt svar</h3><div class="written">${escapeText(row.draft)}</div>
+ ${button('Redigera svaret','changeDraft','pen-line','plain')}</div>
+ <div><h3>Svarsförslag</h3>${modelAnswer(q)}</div></div>`:
+ `<div class="study-write"><label for="draft">Ditt svar</label>
+ <textarea id="draft" rows="5" aria-describedby="prompt" placeholder="Skriv med egna ord och motivera hur du tänker.">${escapeText(row.draft||'')}</textarea>
+ <button class="btn primary" data-act="compare" ${row.draft?.trim()?'':'disabled'}>${icon('panels-top-left',19)}Visa svar och jämför</button></div>`;
+}
+function choicesView(q,row){
+ const answered=row.pick!=null,pass=row.pick===0;
+ row.order??=randomize([0,1,2,3]);
+ const letter=i=>marks[row.order.indexOf(i)];
+ return `<p class="choose-one">Välj ett av de fyra alternativen.</p>
+ <div class="answers">${row.order.map((v,i)=>{
+  const selected=answered&&row.pick===v;
+  const css=answered?(v===0?'right':selected?'wrong':''):'';
+  return `<button data-act="choose" data-v="${v}" class="${css}" ${answered?'disabled':''}>
+  <span class="key">${marks[i]}</span><span>${escapeText(q.choices[v])}${css?`<strong class="answer-tag">${selected?'Ditt svar · ':''}${v===0?'Rätt svar':'Fel svar'}</strong>`:''}</span>
+  ${css?icon(v===0?'circle-check':'circle-x'):''}</button>`;
+ }).join('')}</div>
+ ${answered?`<div id="check-result" tabindex="-1"><div class="check-note ${pass?'':'incorrect'}"><h3>${pass?'Rätt svar!':`Du valde ${letter(row.pick)}. Rätt svar är ${letter(0)}.`}</h3>
+ ${pass?'':`<p>${escapeText(q.choices[0])}</p>`}
+ <p><b>${letter(1)} var luringen.</b> ${escapeText(q.trap)}</p></div>
+ ${q.sources?`<details><summary>${icon('book-open',19)}Läs hela svarsförslaget${icon('chevron-down',18)}</summary>${modelAnswer(q)}</details>`:''}
+ ${button('Försök igen','tryChoice','rotate-ccw','plain')}</div>`:''}`;
+}
+function studyFocus(selector){
+ const el=$(selector);
+ if(!el)return;
+ el.focus({preventScroll:true});
+ const box=el.getBoundingClientRect();
+ if(box.top<8||box.bottom>innerHeight-12)el.scrollIntoView({block:'start'});
+}
+function adjustStudyIndex(){
+ const list=$('.study-index'),a=list?.querySelector('[aria-current]');
+ if(a)list.scrollTop=Math.max(0,a.offsetTop-list.clientHeight/2+a.clientHeight/2);
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='draft')return;
+ const {response}=currentStudy;
+ response.draft=e.target.value;
+ response.compared=false;
+ $('[data-act="compare"]').disabled=!response.draft.trim();
+ save();
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='studyJump')go(studyHref(currentStudy.n,Number(e.target.value)));
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');
+ if(!el||el.disabled)return;
+ const {act,v}=el.dataset;
+ if(act==='chapterJump'){
+  const target=$('#part'+v);
+  target.scrollIntoView({block:'start'});target.focus({preventScroll:true});return;
+ }
+ if(!currentStudy||!el.closest('.study'))return;
+ const {deck,response,n}=currentStudy;
+ let focus='';
+ switch(act){
+  case 'studyMode':
+   if(deck.format===v)return;
+   deck.format=v;focus=`[data-act="studyMode"][data-v="${v}"]`;break;
+  case 'compare':
+   if(!response.draft?.trim())return;
+   response.compared=response.open=true;focus='#compare';break;
+  case 'changeDraft':
+   response.open=false;focus='#draft';break;
+  case 'choose':
+   if(response.pick!=null)return;
+   response.pick=Number(v);focus='#check-result';break;
+  case 'tryChoice':
+   response.pick=null;response.order=randomize([0,1,2,3]);focus='.answers button';break;
+  case 'restartStudy':
+   for(const row of deck.rows)if(row){
+    if(deck.format==='mc'){row.pick=null;delete row.order}
+    else{row.open=false;row.compared=false}
+   }
+   deck.pos=0;save();go(studyHref(n,0));return;
+  default:return;
+ }
+ render(false);studyFocus(focus);
+});
+
 window.addEventListener('hashchange',()=>render());
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX!==0){let a=modal.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)modal.close()}});
 save();render();

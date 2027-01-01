@@ -4,6 +4,14 @@
 
 Här kan du plugga på kursens tio områden. Under **Tentafokus** hittar du avsnitten som ligger närmast mål 1, 3 och 5 i kursplanen. Där finns även Design Thinking i område 4, 5 och 6.
 
+## Lärarens instuderingsfrågor och lektionerna
+
+Öppna [Lärarens instuderingsfrågor](https://kztp47.github.io/tentakoll-it-projektledning/#lararfragor) för att öva på alla 21 frågor. Skriv ett eget svar och jämför med ett svarsförslag, eller välj ett av fyra alternativ. Efter ditt val får du veta vilken detalj som gjorde luringen fel. Svarsförslagen och alternativen är framtagna för övning.
+
+I [Alla lektioner](https://kztp47.github.io/tentakoll-it-projektledning/#lektioner) hittar du tio genomgångar. Håll pekaren över ett prickat begrepp, markera det med tabbtangenten eller tryck på det för att se en bild och en förklaring. Varje lektion har tre egna frågor med båda övningssätten.
+
+Du kan följa resultaten för de här frågorna under **Mina framsteg**. Fritextsvar sparas lokalt i webbläsaren om den tillåter det och ingår inte i exporterade säkerhetskopior.
+
 ## Design Thinking
 
 Följ en jackretur genom [Double Diamond](https://kztp47.github.io/tentakoll-it-projektledning/#omrade/4/8), jämför det kunden berättat med era antaganden i [empatikartan](https://kztp47.github.io/tentakoll-it-projektledning/#omrade/4/9) och [välj nästa steg efter ett test](https://kztp47.github.io/tentakoll-it-projektledning/#omrade/6/8). Håll pekaren över prickade ord eller tryck på dem för en kort förklaring.
